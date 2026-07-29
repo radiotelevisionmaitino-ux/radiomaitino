@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Radio Maitino | Emisión Profesional Unificada</title>
+    <title>Radio Maitino | Emisión Profesional</title>
 
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,12 +27,9 @@
         .broadcast-card { background: var(--surface); border-radius: 24px; padding: 40px 30px; box-shadow: var(--shadow-elevation); text-align: center; position: relative; overflow: hidden; border: 1px solid #fff; }
         .status-badge { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 100px; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; background: #f5f5f7; color: var(--text-secondary); margin-bottom: 25px; transition: all 0.3s ease; }
         
-        .status-badge.estudiolive { background: var(--broadcast-red); color: white; box-shadow: 0 4px 10px rgba(208,2,27,0.3); }
-        .status-badge.breaking, .status-badge.breakinglive { background: #ff003c; color: white; font-weight: 800; }
-        .status-badge.news { background: #ffe5e5; color: var(--broadcast-red); }
+        .status-badge.news, .status-badge.news30 { background: #ffe5e5; color: var(--broadcast-red); }
         .status-badge.weather { background: #e0f2fe; color: #0284c7; border: 1px solid #bae6fd; }
-        .status-badge.traffic { background: #feebc8; color: #dd6b20; border: 1px solid #fbd38d; }
-        .status-badge.live { background: #e5f0ff; color: #0066cc; }
+        .status-badge.live, .status-badge.breakinglive { background: #e5f0ff; color: #0066cc; }
         .status-badge.ad { background: #fff4e5; color: #cc7a00; }
         .status-badge.jingle { background: #e5ffe5; color: #009900; }
         .status-badge.space { background: #e2e8f0; color: #4a5568; }
@@ -42,13 +39,13 @@
         .status-badge.emergency { background: #fefcbf; color: #d69e2e; }
         .status-badge.off { background: #1a202c; color: #f7fafc; }
         .status-badge.filler { background: #f5f5f7; color: var(--text-secondary); }
-        .status-badge.silence { background: #f5f5f7; color: var(--text-secondary); opacity: 0.5; }
         
         .status-badge.sports { background: #2f855a; color: #f0fff4; border: 1px solid #48bb78; }
         .score-box { display: inline-block; background: #1a202c; color: #68d391; padding: 4px 16px; border-radius: 8px; font-family: 'Inter', sans-serif; font-weight: 800; margin-top: 10px; margin-left: 0; border: 1px solid #2f855a; white-space: nowrap; box-shadow: 0 0 12px rgba(72,187,120,0.15); font-size: 1rem; letter-spacing: 1px; }
         
         .album-art { position: relative; width: 140px; height: 140px; background: #f5f5f7; border-radius: 20px; margin: 0 auto 25px; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.03); overflow: hidden; }
         .album-art img { position: absolute; width: 100%; height: 100%; border-radius: 20px; object-fit: cover; z-index: 1; transition: opacity 0.5s ease; opacity: 1; }
+        .album-art img.fading { opacity: 0; }
         #visualizer-canvas { position: absolute; bottom: 0; left: 0; width: 100%; height: 60px; z-index: 2; opacity: 0.85; pointer-events: none; }
         
         h2 { margin: 0 0 8px 0; font-size: 1.5rem; letter-spacing: -0.8px; color: var(--text-primary); transition: color 0.3s; line-height: 1.3; }
@@ -94,7 +91,7 @@
             <button class="pwr-btn" id="pwr-btn" onclick="toggleBroadcast()"><i class="fas fa-power-off"></i></button>
             <div class="volume-control">
                 <i class="fas fa-volume-down fa-xs"></i>
-                <input type="range" min="0" max="1" step="0.01" value="0.9" oninput="userVolume = this.value; if(elLiveAudio && currentMode === 'ESTUDIOLIVE') elLiveAudio.volume = this.value;">
+                <input type="range" min="0" max="1" step="0.01" value="0.9" oninput="userVolume = this.value; if(elLiveAudio && currentMode === 'ESTUDIO_LIVE') elLiveAudio.volume = this.value;">
                 <i class="fas fa-volume-up fa-xs"></i>
             </div>
         </div>
@@ -105,40 +102,31 @@
         </div>
     </div>
 
-    <audio id="deck-a" crossorigin="anonymous" preload="auto" playsinline></audio>
-    <audio id="deck-b" crossorigin="anonymous" preload="auto" playsinline></audio>
+    <audio id="deck-a" preload="metadata" playsinline></audio>
+    <audio id="deck-b" preload="metadata" playsinline></audio>
     <audio id="external-live-audio" autoplay playsinline hidden></audio>
 
     <script>
         const CONFIG = {
             api: "https://script.google.com/macros/s/AKfycbzoQfFFkwSOoZlnX73FKn8lEtbcRSEe6CYXPeuZ6tZPG5OsBuXivvvGtBJhGJhPC7GU/exec",
-            crossfadeDur: 3, 
-            pollInterval: 90,
+            crossfadeDur: 3, pollInterval: 90,
             defaultLogo: "https://ia600602.us.archive.org/32/items/r-maitino-psd-1400.1400/r%20maitino%20psd%201400.1400.png"
         };
         const MASTER_ID = 'maitino-studio-host';
-        const SILENCE_MP3 = "data:audio/mpeg;base64,SUQzBAAAAAABEVRYWFgAAAAtAAADY29tbWVudABpRDIzIHYyLjMuMCBhbmQgaWQzIHYyLjQuMCB0YWdzAAAAAAAAAAAA//MkxAAKAAAABpAAAAWSAAAAASU1BTUUzLjk5LjVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV";
+        const SILENCE_MP3 = "data:audio/mpeg;base64,SUQzBAAAAAABEVRYWFgAAAAtAAADY29tbWVudABpRDIzIHYyLjMuMCBhbmQgaWQzIHYyLjQuMCB0YWdzAAAAAAAAAAAA//MkxAAKAAAABpAAAAWSAAAAASU1BTUUzLjk5LjVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV";
 
         let systemOn = false, userVolume = 0.9, faderLevel = 1.0, currentSourceUrl = "", currentMode = 'FILLER';
-        let currentCrossfade = CONFIG.crossfadeDur;
-        
         let deckA = document.getElementById('deck-a'), deckB = document.getElementById('deck-b');
         let activeDeck = deckA, fadingDeck = null, fadeOutEndTime = 0, isTransitioning = false; 
         let isDataLoaded = false;
         let visStartTime = Date.now(); 
         
-        // PeerJS - Conexión de directos externos
         let peerReceiver = null, externalLiveActive = false, dataConn = null;
         let elLiveAudio = document.getElementById('external-live-audio'); elLiveAudio.muted = true;
 
-        let library = { 
-            news: null, chimes: null, weather: null, traffic: null, 
-            hours: {}, breaking: null, ads: [], jingles: [], spaces: [], promos: [], filler: [], 
-            schedule: {0:[],1:[],2:[],3:[],4:[],5:[],6:[]}, scheduleDates: {} 
-        };
-        
-        let audioCtx, compressor, sourceA, sourceB, lastPipFired = -1;
-        let lastClockSec = -1, lastScheduleSec = -1; 
+        let library = { news: null, news30: null, chimes: null, weather: null, hours: {}, breaking: null, ads: [], jingles: [], spaces: [], promos: [], filler: [], schedule: {0:[],1:[],2:[],3:[],4:[],5:[],6:[]} };
+        let audioCtx, lastPipFired = -1;
+        let lastScore = "", lastClockSec = -1, lastScheduleSec = -1; 
 
         const el = {
             clock: document.getElementById('clock'), title: document.getElementById('main-title'), sub: document.getElementById('sub-title'), 
@@ -151,15 +139,19 @@
             let playPromise = audioElem.play();
             if (playPromise !== undefined) {
                 playPromise.catch(err => {
-                    console.warn("Autoplay bloqueado. Reintentando...", err);
-                    setTimeout(() => { if (systemOn && audioElem.paused) audioElem.play().catch(e=>{}); }, 1000);
+                    setTimeout(() => { 
+                        if (systemOn && audioElem.paused) {
+                            audioElem.load(); 
+                            audioElem.play().catch(e=>console.error("Fallo de auto-play")); 
+                        }
+                    }, 1000);
                 });
             }
         }
 
         function updateBtnState() {
             if (!systemOn) el.btn.innerHTML = '<i class="fas fa-power-off"></i>';
-            else if (activeDeck.src && (activeDeck.readyState < 3 && !activeDeck.paused) && !['ESTUDIOLIVE', 'LIVE', 'BREAKINGLIVE'].includes(currentMode)) el.btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+            else if (activeDeck.src && (activeDeck.readyState < 3 && !activeDeck.paused) && !['ESTUDIO_LIVE', 'LIVE', 'BREAKINGLIVE', 'SPORTS'].includes(currentMode)) el.btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
             else el.btn.innerHTML = '<i class="fas fa-stop"></i>';
         }
         [deckA, deckB].forEach(d => { ['waiting','playing','canplay','stalled'].forEach(e => d.addEventListener(e, updateBtnState)); });
@@ -180,11 +172,14 @@
 
         function initPeerReceiver() {
             if (peerReceiver && !peerReceiver.destroyed) return;
-            peerReceiver = new Peer({ config: { 'iceServers': [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }] } });
+            peerReceiver = new Peer({ config: { 'iceServers': [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }, { urls: "turn:openrelay.metered.ca:80", username: "openrelayproject", credential: "openrelayproject" }, { urls: "turn:openrelay.metered.ca:443", username: "openrelayproject", credential: "openrelayproject" }] } });
             peerReceiver.on('open', () => { if (systemOn) maintainPersistentConnection(); });
             peerReceiver.on('call', call => {
                 externalLiveActive = true; call.answer();
-                call.on('stream', stream => { elLiveAudio.srcObject = stream; elLiveAudio.muted = true; safePlay(elLiveAudio); });
+                call.on('stream', stream => {
+                    elLiveAudio.srcObject = stream; elLiveAudio.muted = true; 
+                    safePlay(elLiveAudio);
+                });
                 call.on('close', () => { externalLiveActive = false; elLiveAudio.srcObject = null; if(systemOn) broadcastLogic(); });
             });
             peerReceiver.on('disconnected', () => peerReceiver.reconnect());
@@ -197,141 +192,93 @@
             dataConn.on('close', () => { dataConn = null; }); dataConn.on('error', () => { dataConn = null; });
         }
 
-        // Parseador con matemática del día del año (Rotación equitativa y exacta para todos)
-        function parseAndRotateLink(url) { 
-            if (!url) return ""; 
-            let trimmed = url.trim();
-            let urlList = trimmed.split('|'); 
-            if (urlList.length > 1) {
-                let now = getSpainTime();
-                let start = new Date(now.getFullYear(), 0, 0);
-                let diff = (now - start) + ((start.getTimezoneOffset() - now.getTimezoneOffset()) * 60000);
-                let dayOfYear = Math.floor(diff / 86400000);
-                let selectedIndex = dayOfYear % urlList.length;
-                return urlList[selectedIndex].trim();
-            }
-            return trimmed; 
-        }
-
         async function fetchData() {
-            try { 
-                let res = await fetch(CONFIG.api, { redirect: 'follow' }); 
-                let data = await res.json(); 
-                processData(data); 
-                isDataLoaded = true; 
-                updateScheduleUI(); 
-                updateDynamicDurations(); 
-            } catch (e) { console.log("API Sync Error"); }
-        }
-
-        // Calcula duración real de los audios fijos clave (Evita usar tiempo por defecto)
-        function updateDynamicDurations() {
-            let itemsToSync = [library.news, library.weather, library.traffic, library.chimes, library.breaking];
-            if (library.hours) Object.values(library.hours).forEach(h => itemsToSync.push(h));
-
-            itemsToSync.forEach(item => {
-                if (item && item.src && !item.src.startsWith('data:')) {
-                    let temp = new Audio();
-                    temp.preload = "metadata";
-                    temp.src = item.src;
-                    temp.onloadedmetadata = () => { 
-                        if (temp.duration && isFinite(temp.duration) && temp.duration > 0) {
-                            item.dur = temp.duration; 
-                        }
-                    };
-                }
-            });
+            try { let res = await fetch(CONFIG.api, { redirect: 'follow' }); let data = await res.json(); processData(data); isDataLoaded = true; updateScheduleUI(); } catch (e) { console.log("API Sync Error"); }
         }
 
         function addToSchedule(item) {
-            let s1 = String(item.dayRaw || "").trim();
-            let s2 = String(item.hourRaw || "").trim();
-            let startSecs = -1;
-            let m = s2.match(/^(\d{1,2}):(\d{2})/);
-            
-            if (m) startSecs = parseInt(m[1], 10) * 3600 + parseInt(m[2], 10) * 60;
-            if (startSecs === -1) return;
-            item.startSecs = startSecs;
-
-            // Soporte Fechas Exactas (DD/MM/YYYY)
-            if (s1.includes('/')) {
-                let parts = s1.split('/');
-                if (parts.length === 3) {
-                    let y = parts[2].length === 2 ? "20" + parts[2] : parts[2];
-                    let normDate = parseInt(parts[0], 10) + "/" + parseInt(parts[1], 10) + "/" + y;
-                    if(!library.scheduleDates) library.scheduleDates = {};
-                    if(!library.scheduleDates[normDate]) library.scheduleDates[normDate] = [];
-                    library.scheduleDates[normDate].push(item);
-                }
-                return; 
-            }
-
-            let days = []; 
-            if (s1 && s1.toLowerCase() !== "null") {
-                s1.split(',').forEach(p => { 
-                    if (p.includes('-')) { let l = p.split('-'); for (let i = parseInt(l[0]); i <= parseInt(l[1]); i++) days.push(i); } 
-                    else { days.push(parseInt(p)); } 
+            let days = []; let s1 = String(item.dayRaw || "").trim();
+            let exactDay = (s1 && s1.toLowerCase() !== "null");
+            if (exactDay) {
+                // Admite separación por plecas "|" o comas ","
+                s1.split(/[,|]/).forEach(p => { 
+                    p = p.trim();
+                    if (p.includes('-')) { 
+                        let l = p.split('-'); 
+                        for (let i = parseInt(l[0]); i <= parseInt(l[1]); i++) days.push(i); 
+                    } else if (p !== "") { 
+                        days.push(parseInt(p)); 
+                    } 
                 });
             }
             if (days.length === 0) days = [0, 1, 2, 3, 4, 5, 6]; 
-            [...new Set(days)].forEach(d => { if(library.schedule[d]) library.schedule[d].push(item); });
+            
+            let s2 = String(item.hourRaw||"").trim(); let startSecs = -1;
+            let m = s2.match(/^(\d{1,2}):(\d{2})/);
+            if (m) startSecs = parseInt(m[1], 10) * 3600 + parseInt(m[2], 10) * 60;
+            
+            if(startSecs !== -1) { [...new Set(days)].forEach(d => { if(library.schedule[d]) library.schedule[d].push({ ...item, startSecs: startSecs, exactDay: exactDay }); }); }
         }
 
         function processData(data) {
-            library = { news: null, chimes: null, weather: null, traffic: null, hours: {}, breaking: null, ads: [], jingles: [], spaces: [], promos: [], filler: [], schedule: {0:[],1:[],2:[],3:[],4:[],5:[],6:[]}, scheduleDates: {} };
+            library = { news: null, news30: null, chimes: null, weather: null, hours: {}, breaking: null, ads: [], jingles: [], spaces: [], promos: [], filler: [], schedule: {0:[],1:[],2:[],3:[],4:[],5:[],6:[]} };
+            
+            // Cálculo del día del año (1-366) para rotación de plecas en enlaces audio
+            let now = getSpainTime();
+            let startYear = new Date(now.getFullYear(), 0, 0);
+            let diff = now - startYear;
+            let oneDay = 1000 * 60 * 60 * 24;
+            let dayOfYear = Math.floor(diff / oneDay);
+
             data.forEach(row => {
                 if (!row.type || String(row.type).trim() === "") return;
-                let rawType = row.type.toLowerCase().replace(/\s+/g, '');
-                let isFillerType = !row.hour && !['news','weather','traffic','chimes','hour','breaking','breakinglive','estudiolive','emergency','jingle','ad','promo','schedule','live','special','podcast','interview','off','sports','space'].includes(rawType);
                 
-                // Extraer URLs separadas por plicas o normales
-                let urls = (isFillerType && row.src && row.src.includes('|')) ? row.src.split('|').map(u => u.trim()).filter(u => u !== "") : [parseAndRotateLink(row.src)];
+                let rawSrc = parseLink(row.src);
+                let finalSrc = rawSrc;
 
-                urls.forEach(url => {
-                    let item = { src: url, title: row.title || "Emisión", artist: row.artist || "Radio Maitino", img: row.image || "", dur: parseFloat(row.duration) || (isFillerType ? 2400 : 300), type: rawType, dayRaw: row.day, hourRaw: row.hour };
-                    let t = item.type;
-
-                    if (t === 'news') library.news = item; 
-                    else if (t === 'weather') library.weather = item;
-                    else if (t === 'traffic') library.traffic = item;
-                    else if (t === 'chimes') library.chimes = item;
-                    else if (t === 'space' && !item.hourRaw) library.spaces.push(item);
-                    else if (t === 'hour') { let m = String(item.hourRaw||"").trim().match(/^(\d{1,2}):(\d{2})/); if(m) library.hours[parseInt(m[1], 10)] = item; else library.hours['default'] = item; } 
-                    else if (['breaking', 'breakinglive', 'estudiolive', 'emergency'].includes(t)) {
-                        if (item.dayRaw || item.hourRaw) { item.type = t === 'emergency' ? 'emergency' : 'estudiolive'; addToSchedule(item); } 
-                        else { item.type = t; library.breaking = item; }
+                // ROTACIÓN AUTOMÁTICA DE ENLACES SEPARADOS POR PLECA "|"
+                if (rawSrc.includes('|')) {
+                    let audioList = rawSrc.split('|').map(u => u.trim()).filter(u => u.length > 0);
+                    if (audioList.length > 0) {
+                        let chosenIndex = dayOfYear % audioList.length;
+                        finalSrc = audioList[chosenIndex];
                     }
-                    else if (t === 'jingle') library.jingles.push(item); 
-                    else if (t === 'ad') library.ads.push(item);
-                    else if (t === 'promo') library.promos.push(item);
-                    else if (['schedule', 'live', 'special', 'podcast', 'interview', 'off', 'sports'].includes(t)) {
-                        if (item.dayRaw || item.hourRaw) addToSchedule(item); else library.filler.push(item);
-                    } else { library.filler.push(item); }
-                });
+                }
+
+                let item = { 
+                    src: finalSrc, 
+                    title: row.title || "Emisión", 
+                    artist: row.artist || "Radio Maitino", 
+                    img: row.image || "", 
+                    dur: parseInt(row.duration) || 300, 
+                    type: row.type.toLowerCase().replace(/\s+/g, ''), 
+                    dayRaw: row.day, 
+                    hourRaw: row.hour 
+                };
+                let t = item.type;
+
+                if (t === 'news') library.news = item; 
+                else if (t === 'news30') library.news30 = item; 
+                else if (t === 'weather') library.weather = item;
+                else if (t === 'chimes') library.chimes = item;
+                else if (t === 'space' && !item.hourRaw) library.spaces.push(item);
+                else if (t === 'hour') { let m = String(item.hourRaw||"").trim().match(/^(\d{1,2}):(\d{2})/); if(m) library.hours[parseInt(m[1], 10)] = item; else library.hours['default'] = item; } 
+                else if (['breaking', 'breakinglive', 'estudiolive', 'emergency'].includes(t)) {
+                    if (item.dayRaw || item.hourRaw) { item.type = t === 'emergency' ? 'emergency' : 'estudio_live_scheduled'; addToSchedule(item); } 
+                    else { item.type = t === 'emergency' ? 'emergency' : (t.includes('estudio') ? 'estudio_live_breaking' : (t === 'breakinglive' ? 'breakinglive' : 'breaking')); library.breaking = item; }
+                }
+                else if (t === 'jingle') library.jingles.push(item); else if (t === 'ad') library.ads.push(item);
+                else if (t === 'promo') library.promos.push(item);
+                else if (['schedule', 'live', 'podcast', 'interview', 'off', 'sports'].includes(t)) {
+                    if (item.dayRaw || item.hourRaw) addToSchedule(item); else library.filler.push(item);
+                } else { library.filler.push(item); }
             });
         }
 
+        function parseLink(url) { if (!url) return ""; return url.trim(); }
+
         function initAudio() {
-            if (!audioCtx) {
-                audioCtx = new(window.AudioContext || window.webkitAudioContext)();
-                
-                // Compresor Dinámico Ligero y Profesional
-                compressor = audioCtx.createDynamicsCompressor();
-                compressor.threshold.value = -15; // Suave, no distorsiona el fondo
-                compressor.knee.value = 20;       
-                compressor.ratio.value = 3;       // Relación baja
-                compressor.attack.value = 0.005;  
-                compressor.release.value = 0.25;  
-                compressor.connect(audioCtx.destination); 
-
-                sourceA = audioCtx.createMediaElementSource(deckA);
-                sourceB = audioCtx.createMediaElementSource(deckB);
-                
-                sourceA.connect(compressor);
-                sourceB.connect(compressor);
-
-                requestAnimationFrame(drawVisualizer);
-            }
+            if (!audioCtx) { audioCtx = new(window.AudioContext || window.webkitAudioContext)(); requestAnimationFrame(drawVisualizer); }
             if (audioCtx.state === 'suspended') audioCtx.resume();
         }
 
@@ -342,7 +289,7 @@
             let ctx = el.canvas.getContext('2d');
             ctx.clearRect(0, 0, el.canvas.width, el.canvas.height);
 
-            let isAudioPlaying = (currentMode === 'ESTUDIOLIVE' && !elLiveAudio.paused) || (activeDeck && !activeDeck.paused && activeDeck.readyState >= 3);
+            let isAudioPlaying = (currentMode === 'ESTUDIO_LIVE' && !elLiveAudio.paused) || (activeDeck && !activeDeck.paused && activeDeck.readyState >= 3);
             let time = (Date.now() - visStartTime) / 150;
 
             for(let i = 0; i < 32; i++) { 
@@ -361,21 +308,39 @@
             if (audioCtx.state === 'suspended') audioCtx.resume();
             let t = audioCtx.currentTime;
             let osc = audioCtx.createOscillator(), pGain = audioCtx.createGain();
-            osc.type = 'sine'; osc.frequency.value = 1000; osc.connect(pGain); pGain.connect(compressor);
+            osc.type = 'sine'; osc.frequency.value = 1000; osc.connect(pGain); pGain.connect(audioCtx.destination);
             pGain.gain.setValueAtTime(0, t);
-            pGain.gain.setValueAtTime(userVolume * 0.5, t + 0.001);
-            pGain.gain.setValueAtTime(userVolume * 0.5, t + dur - 0.001);
+            pGain.gain.setValueAtTime(userVolume, t + 0.001);
+            pGain.gain.setValueAtTime(userVolume, t + dur - 0.001);
             pGain.gain.setValueAtTime(0, t + dur);
             osc.start(t); osc.stop(t + dur + 0.01);
         }
 
+        function playWeatherChime() {
+            if (!audioCtx || audioCtx.state === 'suspended') return;
+            let t = audioCtx.currentTime;
+            [523.25, 659.25, 783.99].forEach((freq, i) => { 
+                let osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+                osc.type = 'sine'; osc.frequency.value = freq; osc.connect(g); g.connect(audioCtx.destination);
+                g.gain.setValueAtTime(0, t + i*0.12); g.gain.linearRampToValueAtTime(userVolume * 0.35, t + i*0.12 + 0.05);
+                g.gain.exponentialRampToValueAtTime(0.001, t + i*0.12 + 0.6); osc.start(t + i*0.12); osc.stop(t + i*0.12 + 0.7);
+            });
+        }
+
+        // PIPS DINÁMICOS BBC STANDARD (No suenan durante DIRECTOS / LIVE)
         function gestionarPips(m, s) {
-            let isApproachingHour = (m === 59 || m === 29);
-            if (!isApproachingHour && !(m === 0 || m === 30)) { lastPipFired = -1; return; }
-            if (isApproachingHour && s >= 55 && s <= 59) {
+            if (['LIVE', 'ESTUDIO_LIVE', 'SPORTS', 'BREAKINGLIVE'].includes(currentMode)) return;
+
+            if (m === 59 && s >= 55 && s <= 59) {
+                if (lastPipFired !== s) { lastPipFired = s; playPip(s === 59 ? 0.6 : 0.1); }
+            } else if (m === 29 && s >= 57 && s <= 59) {
                 if (lastPipFired !== s) { lastPipFired = s; playPip(0.1); }
-            } else if ((m === 0 || m === 30) && s === 0) {
-                if (lastPipFired !== s) { lastPipFired = s; playPip(0.5); }
+            } else if (m === 30 && s === 0) {
+                if (lastPipFired !== s) { lastPipFired = s; playPip(0.6); }
+            } else if (m === 0 && s === 0) {
+                if (lastPipFired !== s) { lastPipFired = s; playPip(0.6); } 
+            } else {
+                if (s !== 0 && s < 55) lastPipFired = -1; 
             }
         }
 
@@ -399,54 +364,109 @@
             }
         }
 
+        function getGlobalFiller(secInDay) {
+            let seq = [];
+            library.filler.forEach((f, idx) => {
+                seq.push(f);
+                if (library.jingles.length > 0 && idx % 2 === 0) seq.push(library.jingles[idx % library.jingles.length]);
+                if (library.spaces.length > 0 && idx % 4 === 0) seq.push(library.spaces[idx % library.spaces.length]);
+            });
+            if(seq.length === 0) return { item: { src: SILENCE_MP3, type: 'filler', dur: 300, title: 'Radio Maitino', artist: 'Emisión' }, seek: 0 };
+            
+            let total = seq.reduce((a, b) => a + Math.max(1, b.dur), 0);
+            let c = secInDay % (total || 1);
+            for (let itm of seq) {
+                let idur = Math.max(1, itm.dur);
+                if (c < idur) return { item: itm, seek: c };
+                c -= idur;
+            }
+            return { item: seq[0], seek: 0 };
+        }
+
         function broadcastLogic() {
             if (!systemOn) return;
             const now = getSpainTime(), d = now.getDay(), h = now.getHours(), m = now.getMinutes(), s = now.getSeconds(), ms = now.getMilliseconds();
-            const secInDay = h * 3600 + m * 60 + s + (ms / 1000), secInHour = m * 60 + s + (ms / 1000);
+            const secInDay = h * 3600 + m * 60 + s, secInHour = m * 60 + s;
             
             gestionarFaders(m, s, ms); gestionarPips(m, s);
 
             if (s === lastScheduleSec) return;
             lastScheduleSec = s;
 
-            let nextItem = null, seekPos = 0, mode = 'FILLER';
-            
+            // Bloque 1: En Punto (Noticias, Clima, Ads)
             let curH = (h === 0) ? library.chimes : (library.hours[h] || library.hours['default']);
-            
             let tohSeq = [];
-            if (curH) { tohSeq.push({...curH, computedMode: 'HOUR'}); tohSeq.push({ src: SILENCE_MP3, title: "Radio Maitino", artist: "Pausa", img: CONFIG.defaultLogo, type: "silence", dur: 1, computedMode: 'SILENCE' }); }
-            if (library.news) { tohSeq.push({...library.news, computedMode: 'NEWS'}); tohSeq.push({ src: SILENCE_MP3, title: "Radio Maitino", artist: "Pausa", img: CONFIG.defaultLogo, type: "silence", dur: 1, computedMode: 'SILENCE' }); }
-            if (library.weather) tohSeq.push({...library.weather, computedMode: 'WEATHER'}); 
-            if (library.traffic) tohSeq.push({...library.traffic, computedMode: 'TRAFFIC'}); 
+            if (curH) tohSeq.push({...curH, computedMode: 'HOUR'});
+            if (library.news) tohSeq.push({...library.news, computedMode: 'NEWS'});
+            if (library.weather) tohSeq.push({...library.weather, computedMode: 'WEATHER'});
             
-            let tohBlockDur = tohSeq.reduce((a, b) => a + Math.max(1, b.dur), 0);
+            let rawTrans = [];
+            library.spaces.forEach(x => rawTrans.push(x)); library.promos.forEach(x => rawTrans.push(x)); library.ads.forEach(x => rawTrans.push(x));
+            let seed = h + (d * 24);
+            function sRand() { let x = Math.sin(seed++) * 10000; return x - Math.floor(x); }
+            rawTrans.sort(() => sRand() - 0.5);
+            for (let i = 0; i < rawTrans.length; i++) tohSeq.push({...rawTrans[i], computedMode: rawTrans[i].type.toUpperCase()});
+            let blockDur00 = tohSeq.reduce((a, b) => a + Math.max(1, b.dur), 0);
 
-            // Resuelve horarios combinados con fechas
-            let normToday = now.getDate() + "/" + (now.getMonth() + 1) + "/" + now.getFullYear();
-            let specificDateShows = library.scheduleDates ? (library.scheduleDates[normToday] || []) : [];
-            let scheduledShow = specificDateShows.find(sh => secInDay >= sh.startSecs && secInDay < sh.startSecs + sh.dur) || (library.schedule[d] || []).find(sh => secInDay >= sh.startSecs && secInDay < sh.startSecs + sh.dur);
+            // Bloque 2: Y Media (News 30, Clima - Ligeras)
+            let toh30Seq = [];
+            if (library.news30) toh30Seq.push({...library.news30, computedMode: 'NEWS30'});
+            if (library.weather) toh30Seq.push({...library.weather, computedMode: 'WEATHER'});
+            let blockDur30 = toh30Seq.reduce((a, b) => a + Math.max(1, b.dur), 0);
 
-            // Prioridades
+            // Programa de Parrilla Actual (Respetando prioridad DÍA EXACTO)
+            let showsToday = library.schedule[d] || [];
+            let activeShows = showsToday.filter(sh => secInDay >= sh.startSecs && secInDay < sh.startSecs + sh.dur);
+            activeShows.sort((a, b) => (b.exactDay === a.exactDay ? (a.startSecs - b.startSecs) : (b.exactDay ? 1 : -1))); 
+            let scheduledShow = activeShows[0];
+
+            let nextItem = null, seekPos = 0, mode = 'FILLER';
+
+            let isLiveShow = scheduledShow && ['estudio_live_scheduled', 'live', 'sports', 'estudiolive', 'breakinglive'].includes(scheduledShow.type);
+
+            // JERARQUÍA LÓGICA DE EMISIÓN
             if (library.breaking) {
-                if (library.breaking.type === 'estudiolive' && externalLiveActive) { nextItem = library.breaking; mode = 'ESTUDIOLIVE'; seekPos = 0; }
-                else if (library.breaking.type === 'breakinglive') { nextItem = library.breaking; mode = 'BREAKINGLIVE'; seekPos = 0; }
-                else { nextItem = library.breaking; seekPos = (Date.now() / 1000) % Math.max(1, library.breaking.dur); mode = 'BREAKING'; }
+                // 1. Alertas / Breaking
+                if (library.breaking.type === 'estudio_live_breaking' && externalLiveActive) { nextItem = library.breaking; mode = 'ESTUDIO_LIVE'; } 
+                else if (library.breaking.type === 'breakinglive') { nextItem = library.breaking; mode = 'BREAKINGLIVE'; seekPos = 0; } 
+                else { nextItem = library.breaking; seekPos = (Math.floor(Date.now() / 1000)) % Math.max(1, library.breaking.dur); mode = 'BREAKING'; }
             }
-            else if (secInHour < tohBlockDur) {
+            else if (isLiveShow) {
+                // 2. DIRECTOS (LIVE): Entran en el segundo 00 exacto. SIN NOTICIAS ni esperas.
+                nextItem = scheduledShow; seekPos = secInDay - scheduledShow.startSecs;
+                mode = scheduledShow.type === 'sports' ? 'SPORTS' : (scheduledShow.type.includes('estudio') ? 'ESTUDIO_LIVE' : 'LIVE');
+            }
+            else if (secInHour < blockDur00 && (!scheduledShow || scheduledShow.startSecs % 3600 === 0)) {
+                // 3. Noticias en Punto (Solo para programas grabados normales)
                 let c = secInHour;
                 for (let itm of tohSeq) { let idur = Math.max(1, itm.dur); if (c < idur) { nextItem = itm; seekPos = c; mode = itm.computedMode; break; } c -= idur; }
             }
+            else if (secInHour >= 1800 && secInHour < 1800 + blockDur30 && (!scheduledShow || scheduledShow.startSecs % 3600 === 1800)) {
+                // 4. Noticias Y Media 30 News (Saltan si un schedule está en curso cruzando la media hora)
+                let c = secInHour - 1800;
+                for (let itm of toh30Seq) { let idur = Math.max(1, itm.dur); if (c < idur) { nextItem = itm; seekPos = c; mode = itm.computedMode; break; } c -= idur; }
+            }
             else if (scheduledShow) {
-                let delay = (scheduledShow.startSecs % 3600 === 0) ? tohBlockDur : 0;
-                nextItem = scheduledShow; seekPos = Math.max(0, (secInDay - scheduledShow.startSecs) - delay); 
-                mode = scheduledShow.type.toUpperCase();
+                // 5. PROGRAMA GRABADO (SCHEDULE): Comienza desde el segundo 00 justo tras finalizar el bloque de noticias
+                let delay = 0;
+                if (scheduledShow.startSecs % 3600 === 0) delay = blockDur00;
+                else if (scheduledShow.startSecs % 3600 === 1800) delay = blockDur30;
+                
+                nextItem = scheduledShow; 
+                seekPos = Math.max(0, (secInDay - scheduledShow.startSecs) - delay); 
+                mode = 'SHOW';
             }
             else {
-                mode = 'FILLER'; let seq = []; 
-                library.filler.forEach((f, idx) => { seq.push(f); if (idx % 2 === 0 && library.jingles.length > 0) seq.push(library.jingles[idx % library.jingles.length]); });
-                if (seq.length > 0) {
-                    let total = seq.reduce((a, b) => a + Math.max(0.1, b.dur), 0), exactNowSecs = Date.now() / 1000, c = exactNowSecs % (total || 1);
-                    for (let itm of seq) { let idur = Math.max(0.1, itm.dur); if (c < idur) { nextItem = itm; seekPos = c; break; } c -= idur; }
+                // 6. Filler Global (Conectado para todos igual)
+                let fillData = getGlobalFiller(secInDay);
+                nextItem = fillData.item; seekPos = fillData.seek; mode = nextItem.computedMode || 'FILLER';
+            }
+
+            // SEGURIDAD: Evitar repetición en bucle de audios más cortos de lo que dicen ser
+            if (nextItem && activeDeck.src === nextItem.src && activeDeck.readyState >= 3) {
+                if (activeDeck.ended || seekPos >= activeDeck.duration - 0.5) {
+                    let fillData = getGlobalFiller(secInDay);
+                    nextItem = fillData.item; seekPos = fillData.seek; mode = nextItem.computedMode || 'FILLER';
                 }
             }
 
@@ -456,23 +476,14 @@
             currentMode = mode; if (nextItem) ejecutarAudio(nextItem, seekPos, mode);
         }
 
-        // Lógica Faders (Inteligente y realista según G5)
         function gestionarFaders(m, s, ms) {
             let e = s + (ms / 1000);
-            if (m === 59) { 
-                if (e >= 53 && e < 57) faderLevel = 1.0 - ((e - 53) / 4); 
-                else if (e >= 57) { faderLevel = 0.0; if (!activeDeck.paused && !['LIVE','ESTUDIOLIVE','NEWS','BREAKING_NEWS','SPORTS','BREAKINGLIVE'].includes(currentMode)) activeDeck.pause(); } 
-                else faderLevel = 1.0; 
-            } 
-            else if (m === 0) faderLevel = 1.0; 
-            else if (m === 29 && e >= 55) faderLevel = 1.0 - (0.4 * ((e - 55) / 5)); 
-            else if (m === 30 && e < 3) faderLevel = 0.6 + (0.4 * (e / 3)); 
-            else faderLevel = 1.0;
+            if (m === 59) { if (e >= 54 && e < 59) faderLevel = 1.0 - ((e - 54) / 5); else if (e >= 59) { faderLevel = 0.0; if (!activeDeck.paused && !['LIVE','ESTUDIO_LIVE','NEWS','SPORTS','BREAKINGLIVE'].includes(currentMode)) activeDeck.pause(); } else faderLevel = 1.0; } 
+            else if (m === 0) faderLevel = 1.0; else if (m === 29 && e >= 55) faderLevel = 1.0 - (0.4 * ((e - 55) / 5)); else if (m === 30 && e < 3) faderLevel = 0.6 + (0.4 * (e / 3)); else faderLevel = 1.0;
 
             let bv = userVolume * faderLevel;
-
-            if (currentMode === 'ESTUDIOLIVE') {
-                elLiveAudio.muted = false; elLiveAudio.volume = Math.max(0, Math.min(1, bv));
+            if (currentMode === 'ESTUDIO_LIVE') {
+                elLiveAudio.muted = false; elLiveAudio.volume = userVolume;
                 deckA.volume = 0; deckB.volume = 0;
                 if(!activeDeck.paused) activeDeck.pause();
                 if(elLiveAudio.paused && externalLiveActive) safePlay(elLiveAudio);
@@ -482,38 +493,36 @@
                 
                 if (fadingDeck) {
                     let fr = fadeOutEndTime - ns;
-                    if (fr <= 0 || faderLevel === 0.0 || currentCrossfade <= 0.1) { fadingDeck.pause(); fadingDeck.removeAttribute('src'); fadingDeck = null; fd.volume = 0; ad.volume = Math.max(0, Math.min(1, bv)); } 
-                    else { let r = fr / currentCrossfade; fd.volume = Math.max(0, Math.min(1, bv * r)); ad.volume = Math.max(0, Math.min(1, bv * (1 - r))); }
+                    if (fr <= 0 || faderLevel === 0.0) { fadingDeck.pause(); fadingDeck.removeAttribute('src'); fadingDeck = null; fd.volume = 0; ad.volume = Math.max(0, Math.min(1, bv)); } 
+                    else { let r = fr / CONFIG.crossfadeDur; fd.volume = Math.max(0, Math.min(1, bv * r)); ad.volume = Math.max(0, Math.min(1, bv * (1 - r))); }
                 } else { ad.volume = Math.max(0, Math.min(1, bv)); }
             }
         }
 
         function updateDisplay(item, badgeHtml, badgeClass) {
             let html = '<i class="fas fa-music"></i> RADIO MAITINO';
-            let bText = badgeHtml.toUpperCase();
-            if (bText === 'ESTUDIOLIVE') html = '<i class="fas fa-microphone"></i> ESTUDIO EN DIRECTO';
-            else if (bText === 'SPORTS') html = '<i class="fas fa-trophy"></i> DEPORTES';
-            else if (bText === 'BREAKING') html = '<i class="fas fa-bolt"></i> ÚLTIMA HORA';
-            else if (bText === 'BREAKINGLIVE') html = '<i class="fas fa-satellite-dish"></i> ÚLTIMA HORA DIRECTO';
-            else if (bText === 'CHIMES') html = '<i class="fas fa-bell"></i> MEDIANOCHE';
-            else if (bText === 'HOUR') html = '<i class="fas fa-clock"></i> SEÑAL HORARIA';
-            else if (bText === 'NEWS') html = '<i class="fas fa-globe-europe"></i> BOLETÍN HORARIO';
-            else if (bText === 'WEATHER') html = '<i class="fas fa-cloud-sun"></i> EL TIEMPO';
-            else if (bText === 'TRAFFIC') html = '<i class="fas fa-car"></i> ESTADO DEL TRÁFICO';
-            else if (bText === 'LIVE') html = '<i class="fas fa-satellite-dish"></i> CONEXIÓN EXTERNA';
-            else if (bText === 'AD') html = '<i class="fas fa-bullhorn"></i> PUBLICIDAD';
-            else if (bText === 'JINGLE') html = '<i class="fas fa-wave-square"></i> RADIO MAITINO';
-            else if (bText === 'SPACE') html = '<i class="fas fa-comments"></i> ESPACIO DE SERVICIO';
-            else if (bText === 'PROMO') html = '<i class="fas fa-star"></i> PROMOCIÓN';
-            else if (bText === 'PODCAST') html = '<i class="fas fa-history"></i> DIFERIDO';
-            else if (bText === 'INTERVIEW') html = '<i class="fas fa-microphone-lines"></i> ENTREVISTA';
-            else if (bText === 'EMERGENCY') html = '<i class="fas fa-triangle-exclamation"></i> ALERTA TÉCNICA';
-            else if (bText === 'SHOW' || bText === 'SCHEDULE') html = '<i class="fas fa-broadcast-tower"></i> EN DIRECTO';
-            else if (bText === 'LOADING') html = '<i class="fas fa-spinner fa-spin"></i> CONECTANDO...';
-            else if (bText === 'OFF') html = 'FUERA DE ANTENA';
-            else if (bText === 'SILENCE') { html = 'CONTINÚA...'; badgeClass = 'status-badge silence'; }
+            if (badgeHtml === 'ESTUDIO_LIVE') html = '<i class="fas fa-microphone"></i> ESTUDIO EN DIRECTO';
+            else if (badgeHtml === 'SPORTS') html = '<i class="fas fa-trophy"></i> DEPORTES';
+            else if (badgeHtml === 'BREAKING') html = '<i class="fas fa-bolt"></i> ÚLTIMA HORA';
+            else if (badgeHtml === 'BREAKINGLIVE') html = '<i class="fas fa-satellite-dish"></i> ÚLTIMA HORA DIRECTO';
+            else if (badgeHtml === 'CHIMES') html = '<i class="fas fa-bell"></i> MEDIANOCHE';
+            else if (badgeHtml === 'HOUR') html = '<i class="fas fa-clock"></i> SEÑAL HORARIA';
+            else if (badgeHtml === 'NEWS') html = '<i class="fas fa-globe-europe"></i> BOLETÍN HORARIO';
+            else if (badgeHtml === 'NEWS30') html = '<i class="fas fa-bolt"></i> TITULARES 30';
+            else if (badgeHtml === 'WEATHER') html = '<i class="fas fa-cloud-sun"></i> EL TIEMPO';
+            else if (badgeHtml === 'LIVE') html = '<i class="fas fa-satellite-dish"></i> CONEXIÓN EXTERNA';
+            else if (badgeHtml === 'AD') html = '<i class="fas fa-bullhorn"></i> PUBLICIDAD';
+            else if (badgeHtml === 'JINGLE') html = '<i class="fas fa-wave-square"></i> RADIO MAITINO';
+            else if (badgeHtml === 'SPACE') html = '<i class="fas fa-comments"></i> ESPACIO DE SERVICIO';
+            else if (badgeHtml === 'PROMO') html = '<i class="fas fa-star"></i> PROMOCIÓN';
+            else if (badgeHtml === 'PODCAST') html = '<i class="fas fa-history"></i> DIFERIDO';
+            else if (badgeHtml === 'INTERVIEW') html = '<i class="fas fa-microphone-lines"></i> ENTREVISTA';
+            else if (badgeHtml === 'EMERGENCY') html = '<i class="fas fa-triangle-exclamation"></i> ALERTA TÉCNICA';
+            else if (badgeHtml === 'SHOW') html = '<i class="fas fa-broadcast-tower"></i> EN DIRECTO';
+            else if (badgeHtml === 'LOADING') html = '<i class="fas fa-spinner fa-spin"></i> CONECTANDO...';
+            else if (badgeHtml === 'OFF') html = 'FUERA DE ANTENA';
 
-            if (bText === 'SPORTS' || item.type === 'sports') {
+            if (badgeHtml === 'SPORTS' || item.type === 'sports') {
                 let parts = item.title.split('|'); let main = parts[0].trim(); let score = parts[1] ? `<br><span class="score-box">${parts[1].trim()}</span>` : '';
                 el.title.innerHTML = main + score;
             } else { el.title.innerText = item.title; }
@@ -524,73 +533,74 @@
 
         function ejecutarAudio(item, seek, mode) {
             let safeMode = mode.toUpperCase();
-            let isStream = ['LIVE','ESTUDIOLIVE','SPORTS','BREAKINGLIVE'].includes(safeMode);
-            let needsNativeLoop = (safeMode === 'BREAKING');
 
             if (currentSourceUrl !== item.src) {
                 currentSourceUrl = item.src; fadingDeck = activeDeck; activeDeck = (activeDeck === deckA) ? deckB : deckA;
                 
-                activeDeck.src = item.src; activeDeck.loop = needsNativeLoop;
+                activeDeck.src = item.src; 
                 let rt = Date.now() / 1000;
+                let isStream = ['LIVE','ESTUDIO_LIVE','SPORTS','BREAKINGLIVE'].includes(safeMode);
                 
+                if (safeMode === 'WEATHER') playWeatherChime();
+
                 activeDeck.onloadedmetadata = () => { 
-                    if (activeDeck.duration && isFinite(activeDeck.duration) && activeDeck.duration > 0) item.dur = activeDeck.duration;
                     let adj = seek + ((Date.now() / 1000) - rt); 
-                    if (!isStream && adj > 0.5 && activeDeck.duration) {
-                        if (adj >= activeDeck.duration) adj = adj % activeDeck.duration;
+                    if (!isStream && adj > 2 && (!activeDeck.duration || adj < activeDeck.duration - 1)) {
                         try { activeDeck.currentTime = adj; } catch(e) {}
                     }
+                };
+
+                activeDeck.onended = () => {
+                    if (currentMode === 'WEATHER') playWeatherChime();
                 };
                 
                 activeDeck.oncanplay = () => { 
                     isTransitioning = false; 
-                    // Reglas de fundido Inteligentes de G5
-                    if (['HOUR', 'NEWS', 'WEATHER', 'TRAFFIC', 'SILENCE'].includes(safeMode)) currentCrossfade = 0.0;
-                    else if (['JINGLE', 'AD', 'SPACE', 'PROMO'].includes(safeMode) || (item.dur && item.dur <= 5)) currentCrossfade = 0.5;
-                    else currentCrossfade = CONFIG.crossfadeDur;
-                    
-                    fadeOutEndTime = (Date.now() / 1000) + currentCrossfade; 
+                    if (['NEWS', 'HOUR', 'BREAKING', 'BREAKINGLIVE'].includes(safeMode)) {
+                        fadeOutEndTime = Date.now() / 1000;
+                    } else if (safeMode === 'NEWS30') {
+                        fadeOutEndTime = (Date.now() / 1000) + 1.0;
+                    } else {
+                        fadeOutEndTime = (Date.now() / 1000) + CONFIG.crossfadeDur;
+                    }
                     safePlay(activeDeck); 
                 };
                 activeDeck.load();
                 updateDisplay(item, safeMode, `status-badge ${item.type || safeMode.toLowerCase()}`);
             } else {
-                if (systemOn && !isTransitioning) {
-                    if (activeDeck.loop !== needsNativeLoop) activeDeck.loop = needsNativeLoop;
-                    if (!isStream && activeDeck.duration && activeDeck.duration > 0) {
-                        let expectedTime = seek;
-                        if (expectedTime >= activeDeck.duration) expectedTime = expectedTime % activeDeck.duration;
-                        if (Math.abs(activeDeck.currentTime - expectedTime) > 2.5) {
-                            try { activeDeck.currentTime = expectedTime; } catch(e) {}
-                        }
-                    }
-                    if (activeDeck.ended || activeDeck.paused) {
-                        if (activeDeck.ended && activeDeck.duration) { try { activeDeck.currentTime = seek % activeDeck.duration; } catch(e) {} }
-                        safePlay(activeDeck);
+                let isStream = ['LIVE','ESTUDIO_LIVE','SPORTS','BREAKINGLIVE'].includes(safeMode);
+                if (activeDeck.readyState >= 3 && !isStream) {
+                    if (Math.abs(activeDeck.currentTime - seek) > 15 && seek < activeDeck.duration - 1) {
+                        try { activeDeck.currentTime = seek; } catch(e) {}
                     }
                 }
+                if (activeDeck.paused && systemOn && !isTransitioning) safePlay(activeDeck);
             }
         }
 
         function updateScheduleUI() {
             let spainNow = getSpainTime();
             let d = spainNow.getDay(), curSecs = spainNow.getHours() * 3600 + spainNow.getMinutes() * 60 + spainNow.getSeconds();
-            let normToday = spainNow.getDate() + "/" + (spainNow.getMonth() + 1) + "/" + spainNow.getFullYear();
-            let dTom = new Date(spainNow.getTime() + 86400000);
-            let normTomorrow = dTom.getDate() + "/" + (dTom.getMonth() + 1) + "/" + dTom.getFullYear();
-            
-            let specificToday = library.scheduleDates ? (library.scheduleDates[normToday] || []) : [];
-            let showsToday = specificToday.concat(library.schedule[d] || []).slice().sort((a, b) => a.startSecs - b.startSecs);
-            let specificTomorrow = library.scheduleDates ? (library.scheduleDates[normTomorrow] || []) : [];
-            let showsTomorrow = specificTomorrow.concat(library.schedule[(d + 1) % 7] || []).slice().sort((a, b) => a.startSecs - b.startSecs);
+
+            let showsToday = (library.schedule[d] || []).slice().sort((a, b) => a.startSecs - b.startSecs);
+            let showsTomorrow = (library.schedule[(d + 1) % 7] || []).slice().sort((a, b) => a.startSecs - b.startSecs);
             
             let upcoming = showsToday.filter(s => (s.startSecs + s.dur) > curSecs);
-            let displayShows = upcoming.concat(showsTomorrow).slice(0, 3);
+            let combined = upcoming.concat(showsTomorrow);
+            let displayShows = combined.slice(0, 3);
             
-            let html = displayShows.length === 0 ? `<div class="schedule-item active"><span>Emisión Continuada</span><span class="time">--:--</span></div>` : displayShows.map((s, i) => {
-                let title = s.title.split('|')[0].trim(), hh = Math.floor(s.startSecs / 3600), mm = Math.floor((s.startSecs % 3600) / 60);
-                return `<div class="schedule-item ${(i === 0 && curSecs >= s.startSecs) ? 'active' : ''}"><span>${title}</span><span class="time">${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}</span></div>`;
-            }).join('');
+            let html = '';
+            if (displayShows.length === 0) {
+                html = `<div class="schedule-item active"><span>Emisión Continuada</span><span class="time">--:--</span></div>`;
+            } else {
+                displayShows.forEach((s, i) => {
+                    let title = s.title.split('|')[0].trim();
+                    let hh = Math.floor(s.startSecs / 3600), mm = Math.floor((s.startSecs % 3600) / 60);
+                    let timeStr = String(hh).padStart(2, '0') + ':' + String(mm).padStart(2, '0');
+                    let isActive = (i === 0 && curSecs >= s.startSecs);
+                    html += `<div class="schedule-item ${isActive ? 'active' : ''}"><span>${title}</span><span class="time">${timeStr}</span></div>`;
+                });
+            }
             el.sch.innerHTML = html;
         }
 
@@ -598,15 +608,45 @@
             if (systemOn) { 
                 let t = getSpainTime(), ssNum = t.getSeconds();
                 if (ssNum !== lastClockSec) {
-                    el.clock.innerHTML = `${String(t.getHours()).padStart(2, '0')}:${String(t.getMinutes()).padStart(2, '0')}:${String(ssNum).padStart(2, '0')}`;
-                    if (ssNum === 0) updateScheduleUI(); lastClockSec = ssNum;
+                    let hh = String(t.getHours()).padStart(2, '0'), mm = String(t.getMinutes()).padStart(2, '0'), ss = String(ssNum).padStart(2, '0');
+                    el.clock.innerHTML = `${hh}:${mm}:${ss}`;
+                    if (ssNum === 0) updateScheduleUI(); 
+                    lastClockSec = ssNum;
                 }
-                gestionarFaders(t.getMinutes(), t.getSeconds(), t.getMilliseconds());
                 requestAnimationFrame(visualLoop); 
             } 
         }
 
         initSystem();
+
+        // CAPTURA Y EMISIÓN SILENCIOSA CONSTANTE HACIA RECEPTOR EXTERNO
+        let masterStreamDestNode = null;
+        function getMasterAudioStream() {
+            if (!audioCtx) initAudio();
+            if (!masterStreamDestNode && audioCtx) {
+                masterStreamDestNode = audioCtx.createMediaStreamDestination();
+                [deckA, deckB, elLiveAudio].forEach(audioNode => {
+                    try {
+                        let sourceNode = audioCtx.createMediaElementSource(audioNode);
+                        sourceNode.connect(audioCtx.destination);
+                        sourceNode.connect(masterStreamDestNode);
+                    } catch (err) {}
+                });
+            }
+            return masterStreamDestNode ? masterStreamDestNode.stream : null;
+        }
+
+        if (typeof peerReceiver !== 'undefined' && peerReceiver) {
+            peerReceiver.on('connection', conn => {
+                conn.on('data', data => {
+                    if (data && data.command === 'request_master_stream') {
+                        let masterStream = getMasterAudioStream();
+                        if (masterStream) peerReceiver.call(conn.peer, masterStream);
+                    }
+                });
+            });
+        }
     </script>
 </body>
+
 </html>
