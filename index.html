@@ -26,10 +26,14 @@
         .studio-wrapper { width: 100%; max-width: 480px; padding: 40px 20px; display: flex; flex-direction: column; gap: 30px; box-sizing: border-box; }
         .broadcast-card { background: var(--surface); border-radius: 24px; padding: 40px 30px; box-shadow: var(--shadow-elevation); text-align: center; position: relative; overflow: hidden; border: 1px solid #fff; }
         .status-badge { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 100px; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; background: #f5f5f7; color: var(--text-secondary); margin-bottom: 25px; transition: all 0.3s ease; }
-        
-        .status-badge.news, .status-badge.news30 { background: #ffe5e5; color: var(--broadcast-red); }
+
+        .status-badge.news, .status-badge.news30, .status-badge.breaking { background: #ffe5e5; color: var(--broadcast-red); }
+        .status-badge.hour, .status-badge.chimes { background: #fee2e2; color: #991b1b; }
         .status-badge.weather { background: #e0f2fe; color: #0284c7; border: 1px solid #bae6fd; }
-        .status-badge.live, .status-badge.breakinglive { background: #e5f0ff; color: #0066cc; }
+        .status-badge.live, .status-badge.breakinglive, .status-badge.estudio_live { background: #e5f0ff; color: #0066cc; }
+        .status-badge.live2 { background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
+        .status-badge.special { background: #fce7f3; color: #9d174d; border: 1px solid #fbcfe8; }
+        .status-badge.show, .status-badge.schedule { background: #eef2ff; color: #3730a3; }
         .status-badge.ad { background: #fff4e5; color: #cc7a00; }
         .status-badge.jingle { background: #e5ffe5; color: #009900; }
         .status-badge.space { background: #e2e8f0; color: #4a5568; }
@@ -39,36 +43,36 @@
         .status-badge.emergency { background: #fefcbf; color: #d69e2e; }
         .status-badge.off { background: #1a202c; color: #f7fafc; }
         .status-badge.filler { background: #f5f5f7; color: var(--text-secondary); }
-        
+
         .status-badge.sports { background: #2f855a; color: #f0fff4; border: 1px solid #48bb78; }
         .score-box { display: inline-block; background: #1a202c; color: #68d391; padding: 4px 16px; border-radius: 8px; font-family: 'Inter', sans-serif; font-weight: 800; margin-top: 10px; margin-left: 0; border: 1px solid #2f855a; white-space: nowrap; box-shadow: 0 0 12px rgba(72,187,120,0.15); font-size: 1rem; letter-spacing: 1px; }
-        
+
         .album-art { position: relative; width: 140px; height: 140px; background: #f5f5f7; border-radius: 20px; margin: 0 auto 25px; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.03); overflow: hidden; }
-        .album-art img { position: absolute; width: 100%; height: 100%; border-radius: 20px; object-fit: cover; z-index: 1; transition: opacity 0.5s ease; opacity: 1; }
+        .album-art img { position: absolute; width: 100%; height: 100%; border-radius: 20px; object-fit: cover; z-index: 1; transition: opacity 0.35s ease; opacity: 1; }
         .album-art img.fading { opacity: 0; }
         #visualizer-canvas { position: absolute; bottom: 0; left: 0; width: 100%; height: 60px; z-index: 2; opacity: 0.85; pointer-events: none; }
-        
+
         h2 { margin: 0 0 8px 0; font-size: 1.5rem; letter-spacing: -0.8px; color: var(--text-primary); transition: color 0.3s; line-height: 1.3; }
         p.subtitle { margin: 0 0 30px 0; font-size: 1rem; color: var(--text-secondary); font-weight: 400; transition: color 0.3s; }
-        
+
         .clock-display { font-family: 'JetBrains Mono', monospace; font-size: 2.5rem; font-weight: 700; color: var(--studio-dark); letter-spacing: -2px; margin-bottom: 30px; font-variant-numeric: tabular-nums; }
 
         .pwr-btn { width: 72px; height: 72px; border-radius: 50%; border: none; background: var(--studio-dark); color: white; font-size: 1.4rem; cursor: pointer; transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2); display: flex; align-items: center; justify-content: center; margin: 0 auto; }
         .pwr-btn:hover { transform: scale(1.05); }
         .pwr-btn:active { transform: scale(0.95); }
         .pwr-btn.active { background: var(--broadcast-red); box-shadow: 0 10px 30px rgba(208, 2, 27, 0.4); }
-        
+
         .volume-control { display: flex; align-items: center; justify-content: center; gap: 15px; margin-top: 30px; color: var(--text-secondary); }
         input[type=range] { -webkit-appearance: none; width: 120px; height: 4px; background: #e5e5ea; border-radius: 2px; outline: none; }
         input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; background: white; border: 1px solid rgba(0, 0, 0, 0.1); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15); border-radius: 50%; cursor: pointer; }
-        
+
         .schedule-card { background: var(--surface); border-radius: 20px; padding: 25px; box-shadow: var(--shadow-elevation); }
         .schedule-title { font-size: 0.75rem; font-weight: 800; text-transform: uppercase; color: var(--text-secondary); letter-spacing: 1px; margin-bottom: 20px; border-bottom: 1px solid var(--border-subtle); padding-bottom: 10px; }
-        .schedule-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #f5f5f7; font-size: 0.95rem; color: var(--text-secondary); }
+        .schedule-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #f5f5f7; font-size: 0.95rem; color: var(--text-secondary); gap: 10px; }
         .schedule-item:last-child { border-bottom: none; }
         .schedule-item.active { color: var(--text-primary); font-weight: 600; }
         .schedule-item.active .time { color: var(--broadcast-red); }
-        .time { font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; }
+        .time { font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; white-space: nowrap; }
     </style>
     <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
 </head>
@@ -91,7 +95,7 @@
             <button class="pwr-btn" id="pwr-btn" onclick="toggleBroadcast()"><i class="fas fa-power-off"></i></button>
             <div class="volume-control">
                 <i class="fas fa-volume-down fa-xs"></i>
-                <input type="range" min="0" max="1" step="0.01" value="0.9" oninput="userVolume = this.value; if(elLiveAudio && currentMode === 'ESTUDIO_LIVE') elLiveAudio.volume = this.value;">
+                <input type="range" min="0" max="1" step="0.01" value="0.9" oninput="userVolume = parseFloat(this.value); if(elLiveAudio && currentMode === 'ESTUDIO_LIVE') elLiveAudio.volume = userVolume;">
                 <i class="fas fa-volume-up fa-xs"></i>
             </div>
         </div>
@@ -109,197 +113,425 @@
     <script>
         const CONFIG = {
             api: "https://script.google.com/macros/s/AKfycbzoQfFFkwSOoZlnX73FKn8lEtbcRSEe6CYXPeuZ6tZPG5OsBuXivvvGtBJhGJhPC7GU/exec",
-            crossfadeDur: 3, pollInterval: 90,
+            overlapSec: 1.6,        // Solapamiento entre anuncios, promos y pistas para evitar huecos
+            fadeAdDur: 1.6,         // Fundido entero de 1.6s para anuncios, promos, jingles y locución
+            fadeMusicDur: 1.9,      // Fundido entero de ~1.9s para música, programas y conexiones
+            preloadAheadSec: 2.2,   // Precarga ligera: solo 2.2s antes del cambio
+            pollInterval: 90,
             defaultLogo: "https://ia600602.us.archive.org/32/items/r-maitino-psd-1400.1400/r%20maitino%20psd%201400.1400.png"
         };
+
         const MASTER_ID = 'maitino-studio-host';
-        const SILENCE_MP3 = "data:audio/mpeg;base64,SUQzBAAAAAABEVRYWFgAAAAtAAADY29tbWVudABpRDIzIHYyLjMuMCBhbmQgaWQzIHYyLjQuMCB0YWdzAAAAAAAAAAAA//MkxAAKAAAABpAAAAWSAAAAASU1BTUUzLjk5LjVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV";
+        const SILENCE_MP3 = "data:audio/mpeg;base64,SUQzBAAAAAABEVRYWFgAAAAtAAADY29tbWVudABpRDIzIHYyLjMuMCBhbmQgaWQzIHYyLjQuMCB0YWdzAAAAAAAAAAAA//MkxAAKAAAABpAAAAWSAAAAASU1BTUUzLjk5LjVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV";
 
-        let systemOn = false, userVolume = 0.9, faderLevel = 1.0, currentSourceUrl = "", currentMode = 'FILLER';
+        const STREAM_MODES = ['LIVE', 'LIVE2', 'ESTUDIO_LIVE', 'SPORTS', 'BREAKINGLIVE', 'SPECIAL'];
+
+        let systemOn = false, userVolume = 0.9, faderLevel = 1.0;
+        let currentSourceUrl = "", currentSlotKey = "", currentMode = 'FILLER';
+        let currentArtworkUrl = CONFIG.defaultLogo, lastRenderedSign = "";
+
         let deckA = document.getElementById('deck-a'), deckB = document.getElementById('deck-b');
-        let activeDeck = deckA, fadingDeck = null, fadeOutEndTime = 0, isTransitioning = false; 
-        let isDataLoaded = false;
-        let visStartTime = Date.now(); 
-        
-        let peerReceiver = null, externalLiveActive = false, dataConn = null;
-        let elLiveAudio = document.getElementById('external-live-audio'); elLiveAudio.muted = true;
+        let activeDeck = deckA, fadingDeck = null, pendingDeck = null;
+        let fadeStartTime = 0, currentFadeDur = CONFIG.fadeMusicDur;
+        let preloadedUrl = "", preloadedDeck = null, pendingTimeout = null;
 
-        let library = { news: null, news30: null, chimes: null, weather: null, hours: {}, breaking: null, ads: [], jingles: [], spaces: [], promos: [], filler: [], schedule: {0:[],1:[],2:[],3:[],4:[],5:[],6:[]} };
-        let audioCtx, lastPipFired = -1;
-        let lastScore = "", lastClockSec = -1, lastScheduleSec = -1; 
+        let isDataLoaded = false, visStartTime = Date.now();
+        let earlyFinishedSlots = new Set(), lastCleanedDateKey = "";
+        let stallSince = 0, lastProgressCheck = 0, lastDeckTime = -1;
+
+        let peerReceiver = null, externalLiveActive = false, dataConn = null;
+        let elLiveAudio = document.getElementById('external-live-audio');
+        elLiveAudio.muted = true;
+
+        let library = createEmptyLibrary();
+        let blockCache = { key: "", tohSeq: [], blockDur00: 0, toh30Seq: [], blockDur30: 0 };
+        let audioCtx, lastPipFired = -1, lastClockSec = -1, lastLogicTick = 0;
 
         const el = {
-            clock: document.getElementById('clock'), title: document.getElementById('main-title'), sub: document.getElementById('sub-title'), 
+            clock: document.getElementById('clock'), title: document.getElementById('main-title'), sub: document.getElementById('sub-title'),
             img: document.getElementById('art-img'), badge: document.getElementById('status-badge'), tally: document.getElementById('tally'),
             btn: document.getElementById('pwr-btn'), sch: document.getElementById('schedule-list'), canvas: document.getElementById('visualizer-canvas')
         };
 
-        function safePlay(audioElem) {
-            if (!audioElem || !audioElem.src || audioElem.src === window.location.href) return;
-            let playPromise = audioElem.play();
-            if (playPromise !== undefined) {
-                playPromise.catch(err => {
-                    setTimeout(() => { 
-                        if (systemOn && audioElem.paused) {
-                            audioElem.load(); 
-                            audioElem.play().catch(e=>console.error("Fallo de auto-play")); 
-                        }
-                    }, 1000);
+        function createEmptyLibrary() {
+            return {
+                imageRadios: [], defaultImageRadio: "",
+                news: null, news30: null, chimes: null, weather: null, hours: {},
+                breaking: null, liveContinuous: null, live2Continuous: null,
+                ads: [], jingles: [], spaces: [], promos: [], filler: [],
+                schedule: { 0: [], 1: [], 2: [], 3: [], 4: [], 5: [], 6: [] },
+                dateSchedule: {} // Eventos únicos por fecha exacta "YYYY-MM-DD" (no se repiten)
+            };
+        }
+
+        function getDateKey(dateObj) {
+            let y = dateObj.getFullYear();
+            let m = String(dateObj.getMonth() + 1).padStart(2, '0');
+            let d = String(dateObj.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`; }  function formatShortDate(dateKey) { let parts = String(dateKey \vert{}\vert{} "").split('-'); return parts.length === 3 ? `${parts[2]}/${parts[1]}` : ""; }  function isStreamMode(mode) { return STREAM_MODES.includes(String(mode \vert{}\vert{} "").toUpperCase()); }  function getStepDur(dur) { let d = Math.max(1, Number(dur) \vert{}\vert{} 1); return d > 6 ? Math.max(3, d - CONFIG.overlapSec) : d; }  function safePlay(audioElem) { if (!audioElem) return; if (!audioElem.srcObject && (!audioElem.src \vert{}\vert{} audioElem.src === window.location.href)) return; let playPromise = audioElem.play(); if (playPromise !== undefined) { playPromise.catch(() => { setTimeout(() => { if (systemOn && audioElem.paused && (audioElem === activeDeck \vert{}\vert{} (audioElem === elLiveAudio && currentMode === 'ESTUDIO_LIVE'))) { if (!audioElem.srcObject) audioElem.load(); audioElem.play().catch(() => {}); } }, 750); }); } }  function updateBtnState() { if (!systemOn) { el.btn.innerHTML = '<i class="fas fa-power-off"></i>'; } else if (pendingDeck && (!activeDeck \vert{}\vert{} activeDeck.paused)) { el.btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>'; } else if (activeDeck.src && activeDeck.readyState < 2 && !activeDeck.paused && currentMode !== 'ESTUDIO_LIVE') { el.btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>'; } else { el.btn.innerHTML = '<i class="fas fa-stop"></i>'; } } [deckA, deckB].forEach(d => { ['waiting', 'playing', 'canplay', 'stalled', 'error'].forEach(ev => d.addEventListener(ev, updateBtnState)); });  document.addEventListener('visibilitychange', () => { if (!document.hidden && systemOn && audioCtx && audioCtx.state === 'suspended') { audioCtx.resume(); } });  function getSpainTime() { let now = new Date(); let pts = new Intl.DateTimeFormat('en-US', { timeZone: 'Europe/Madrid', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric', hour12: false }).formatToParts(now); let v = {}; pts.forEach(p => v[p.type] = p.value); return new Date(v.year, v.month - 1, v.day, (v.hour === "24" ? 0 : Number(v.hour)), Number(v.minute), Number(v.second), now.getMilliseconds()); }  async function initSystem() { await fetchData(); setInterval(fetchData, CONFIG.pollInterval * 1000); initPeerReceiver(); setInterval(() => { if (systemOn && (!dataConn \vert{}\vert{} !dataConn.open)) maintainPersistentConnection(); else if (systemOn && !externalLiveActive && dataConn && dataConn.open) dataConn.send({ command: 'check_live' }); }, 3500); }  function initPeerReceiver() { if (peerReceiver && !peerReceiver.destroyed) return; peerReceiver = new Peer({ config: { 'iceServers': [ { urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }, { urls: "turn:openrelay.metered.ca:80", username: "openrelayproject", credential: "openrelayproject" }, { urls: "turn:openrelay.metered.ca:443", username: "openrelayproject", credential: "openrelayproject" } ] } }); peerReceiver.on('open', () => { if (systemOn) maintainPersistentConnection(); }); peerReceiver.on('call', call => { externalLiveActive = true; call.answer(); call.on('stream', stream => { elLiveAudio.pause(); elLiveAudio.removeAttribute('src'); elLiveAudio.srcObject = stream; elLiveAudio.muted = (currentMode !== 'ESTUDIO_LIVE'); safePlay(elLiveAudio); }); call.on('close', () => { externalLiveActive = false; elLiveAudio.srcObject = null; if (systemOn) broadcastLogic(); }); }); peerReceiver.on('disconnected', () => { if (peerReceiver && !peerReceiver.destroyed) peerReceiver.reconnect(); }); }  function maintainPersistentConnection() { if (!systemOn \vert{}\vert{} !peerReceiver \vert{}\vert{} peerReceiver.destroyed \vert{}\vert{} (dataConn && dataConn.open)) return; dataConn = peerReceiver.connect(MASTER_ID, { reliable: true }); dataConn.on('open', () => dataConn.send({ command: 'check_live' })); dataConn.on('close', () => { dataConn = null; }); dataConn.on('error', () => { dataConn = null; }); }  async function fetchData() { try { let res = await fetch(CONFIG.api, { redirect: 'follow' }); let data = await res.json(); processData(data); isDataLoaded = true; blockCache.key = ""; if (!systemOn) setArtwork(getActiveRadioImage(getSpainTime())); updateScheduleUI(); } catch (e) { console.log("API Sync Error"); } }  function normalizeDateTriple(yearNum, monthNum, dayNum) { let y = yearNum < 100 ? (2000 + yearNum) : yearNum; if (monthNum < 1 \vert{}\vert{} monthNum > 12 \vert{}\vert{} dayNum < 1 \vert{}\vert{} dayNum > 31 \vert{}\vert{} y < 2000) return null; return `${y}-${String(monthNum).padStart(2, '0')}-${String(dayNum).padStart(2, '0')}`;
+        }
+
+        // Distingue fechas únicas del calendario (28/12/2026, 28-12-2026, 2026-12-28, 28/12 o Fecha ISO de Sheets)
+        // frente a días semanales repetitivos (0-6, 7, 1-5)
+        function parseScheduleTarget(dayRaw, extraDateRaw, refNow) {
+            let exactDates = [];
+            let weekdays = [];
+            let now = refNow || getSpainTime();
+
+            let combinedTokens = [];
+            [extraDateRaw, dayRaw].forEach(raw => {
+                if (raw === null || raw === undefined) return;
+                let s = String(raw).trim();
+                if (s === "" || s.toLowerCase() === "null" || s.toLowerCase() === "undefined") return;
+                s.split(/[,|]/).forEach(tok => {
+                    let t = tok.trim();
+                    if (t !== "") combinedTokens.push(t);
                 });
-            }
-        }
-
-        function updateBtnState() {
-            if (!systemOn) el.btn.innerHTML = '<i class="fas fa-power-off"></i>';
-            else if (activeDeck.src && (activeDeck.readyState < 3 && !activeDeck.paused) && !['ESTUDIO_LIVE', 'LIVE', 'BREAKINGLIVE', 'SPORTS'].includes(currentMode)) el.btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
-            else el.btn.innerHTML = '<i class="fas fa-stop"></i>';
-        }
-        [deckA, deckB].forEach(d => { ['waiting','playing','canplay','stalled'].forEach(e => d.addEventListener(e, updateBtnState)); });
-
-        function getSpainTime() {
-            let now = new Date();
-            let pts = new Intl.DateTimeFormat('en-US', { timeZone: 'Europe/Madrid', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric', hour12: false }).formatToParts(now);
-            let v = {}; pts.forEach(p => v[p.type] = p.value);
-            return new Date(v.year, v.month - 1, v.day, (v.hour === "24" ? 0 : v.hour), v.minute, v.second, now.getMilliseconds());
-        }
-
-        async function initSystem() {
-            await fetchData(); 
-            setInterval(fetchData, CONFIG.pollInterval * 1000); 
-            initPeerReceiver();
-            setInterval(() => { if (systemOn && (!dataConn || !dataConn.open)) maintainPersistentConnection(); else if (systemOn && !externalLiveActive) dataConn.send({ command: 'check_live' }); }, 4000);
-        }
-
-        function initPeerReceiver() {
-            if (peerReceiver && !peerReceiver.destroyed) return;
-            peerReceiver = new Peer({ config: { 'iceServers': [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }, { urls: "turn:openrelay.metered.ca:80", username: "openrelayproject", credential: "openrelayproject" }, { urls: "turn:openrelay.metered.ca:443", username: "openrelayproject", credential: "openrelayproject" }] } });
-            peerReceiver.on('open', () => { if (systemOn) maintainPersistentConnection(); });
-            peerReceiver.on('call', call => {
-                externalLiveActive = true; call.answer();
-                call.on('stream', stream => {
-                    elLiveAudio.srcObject = stream; elLiveAudio.muted = true; 
-                    safePlay(elLiveAudio);
-                });
-                call.on('close', () => { externalLiveActive = false; elLiveAudio.srcObject = null; if(systemOn) broadcastLogic(); });
             });
-            peerReceiver.on('disconnected', () => peerReceiver.reconnect());
-        }
 
-        function maintainPersistentConnection() {
-            if (!systemOn || (dataConn && dataConn.open)) return;
-            dataConn = peerReceiver.connect(MASTER_ID, { reliable: true });
-            dataConn.on('open', () => dataConn.send({ command: 'check_live' }));
-            dataConn.on('close', () => { dataConn = null; }); dataConn.on('error', () => { dataConn = null; });
-        }
-
-        async function fetchData() {
-            try { let res = await fetch(CONFIG.api, { redirect: 'follow' }); let data = await res.json(); processData(data); isDataLoaded = true; updateScheduleUI(); } catch (e) { console.log("API Sync Error"); }
-        }
-
-        function addToSchedule(item) {
-            let days = []; let s1 = String(item.dayRaw || "").trim();
-            let exactDay = (s1 && s1.toLowerCase() !== "null");
-            if (exactDay) {
-                // Admite separación por plecas "|" o comas ","
-                s1.split(/[,|]/).forEach(p => { 
-                    p = p.trim();
-                    if (p.includes('-')) { 
-                        let l = p.split('-'); 
-                        for (let i = parseInt(l[0]); i <= parseInt(l[1]); i++) days.push(i); 
-                    } else if (p !== "") { 
-                        days.push(parseInt(p)); 
-                    } 
-                });
+            if (combinedTokens.length === 0) {
+                return { exactDates: [], weekdays: [], hasExactDate: false, hasExactWeekday: false };
             }
-            if (days.length === 0) days = [0, 1, 2, 3, 4, 5, 6]; 
-            
-            let s2 = String(item.hourRaw||"").trim(); let startSecs = -1;
-            let m = s2.match(/^(\d{1,2}):(\d{2})/);
-            if (m) startSecs = parseInt(m[1], 10) * 3600 + parseInt(m[2], 10) * 60;
-            
-            if(startSecs !== -1) { [...new Set(days)].forEach(d => { if(library.schedule[d]) library.schedule[d].push({ ...item, startSecs: startSecs, exactDay: exactDay }); }); }
+
+            combinedTokens.forEach(p => {
+                let lower = p.toLowerCase();
+                if (lower === "all" || lower === "todos" || lower === "*") {
+                    [0, 1, 2, 3, 4, 5, 6].forEach(d => weekdays.push(d));
+                    return;
+                }
+
+                // 1. Objeto Fecha ISO enviado por Google Sheets (ej. "2026-12-27T23:00:00.000Z")
+                if (p.includes('T') && !isNaN(Date.parse(p))) {
+                    let dt = new Date(p);
+                    let pts = new Intl.DateTimeFormat('en-US', {
+                        timeZone: 'Europe/Madrid', year: 'numeric', month: 'numeric', day: 'numeric'
+                    }).formatToParts(dt);
+                    let v = {};
+                    pts.forEach(pt => v[pt.type] = pt.value);
+                    let isoKey = normalizeDateTriple(parseInt(v.year, 10), parseInt(v.month, 10), parseInt(v.day, 10));
+                    if (isoKey) exactDates.push(isoKey);
+                    return;
+                }
+
+                // 2. Formato AAAA-MM-DD o AAAA/MM/DD
+                let ymd = p.match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})$/);
+                if (ymd) {
+                    let key = normalizeDateTriple(parseInt(ymd[1], 10), parseInt(ymd[2], 10), parseInt(ymd[3], 10));
+                    if (key) exactDates.push(key);
+                    return;
+                }
+
+                // 3. Formato DD/MM/AAAA, DD-MM-AAAA o DD/MM/AA (ej. 28/12/2026 o 28-12-26)
+                let dmy = p.match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{2,4})$/);
+                if (dmy) {
+                    let key = normalizeDateTriple(parseInt(dmy[3], 10), parseInt(dmy[2], 10), parseInt(dmy[1], 10));
+                    if (key) exactDates.push(key);
+                    return;
+                }
+
+                // 4. Formato corto DD/MM o DD.MM sin año (ej. 28/12)
+                let dmSlash = p.match(/^(\d{1,2})[/.](\d{1,2})$/);
+                if (dmSlash) {
+                    let dd = parseInt(dmSlash[1], 10), mm = parseInt(dmSlash[2], 10);
+                    let yr = (mm === 1 && now.getMonth() === 11) ? (now.getFullYear() + 1) : now.getFullYear();
+                    let key = normalizeDateTriple(yr, mm, dd);
+                    if (key) exactDates.push(key);
+                    return;
+                }
+
+                // 5. Con guion de 2 cifras: distingue rango semanal (1-5) de fecha corta (28-12 o 02-01)
+                let twoDash = p.match(/^(\d{1,2})\s*-\s*(\d{1,2})$/);
+                if (twoDash) {
+                    let aStr = twoDash[1], bStr = twoDash[2];
+                    let a = parseInt(aStr, 10), b = parseInt(bStr, 10);
+                    let looksLikeWeekdayRange = (aStr.length === 1 && bStr.length === 1 && a <= 7 && b <= 7 && a <= b);
+                    if (looksLikeWeekdayRange) {
+                        for (let i = a; i <= b; i++) weekdays.push(((i % 7) + 7) % 7);
+                    } else {
+                        let yr = (b === 1 && now.getMonth() === 11) ? (now.getFullYear() + 1) : now.getFullYear();
+                        let key = normalizeDateTriple(yr, b, a);
+                        if (key) exactDates.push(key);
+                    }
+                    return;
+                }
+
+                // 6. Día único de la semana (únicamente del 0 al 7, para no confundir números mayores)
+                if (/^[0-7]$/.test(p)) {
+                    let n = parseInt(p, 10);
+                    weekdays.push(((n % 7) + 7) % 7);
+                }
+            });
+
+            exactDates = [...new Set(exactDates)];
+            weekdays = [...new Set(weekdays)];
+            return {
+                exactDates,
+                weekdays,
+                hasExactDate: exactDates.length > 0,
+                hasExactWeekday: weekdays.length > 0
+            };
+        }
+
+        function parseHourToSecs(hourRaw) {
+            if (hourRaw === null || hourRaw === undefined) return -1;
+            let s2 = String(hourRaw).trim();
+            if (s2 === "" || s2.toLowerCase() === "null") return -1;
+
+            if (s2.includes('T') && !isNaN(Date.parse(s2))) {
+                let dt = new Date(s2);
+                let pts = new Intl.DateTimeFormat('en-US', {
+                    timeZone: 'Europe/Madrid', year: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric', hour12: false
+                }).formatToParts(dt);
+                let v = {};
+                pts.forEach(p => v[p.type] = p.value);
+                let yr = parseInt(v.year, 10);
+                let hh = (v.hour === "24" ? 0 : parseInt(v.hour, 10));
+                let mm = parseInt(v.minute, 10);
+                let ss = parseInt(v.second, 10);
+                // Corrección histórica 1899 LMT si la hoja de Google Sheets está en zona UTC
+                if (yr < 1905 && (ss === 16 || ss === 44) && dt.getUTCSeconds() === 0) {
+                    return dt.getUTCHours() * 3600 + dt.getUTCMinutes() * 60;
+                }
+                return hh * 3600 + mm * 60 + ss;
+            }
+
+            let m = s2.match(/^(\d{1,2}):(\d{2})(?::(\d{2}))?/);
+            if (!m) return -1;
+            let hh = parseInt(m[1], 10);
+            let mm = parseInt(m[2], 10);
+            let ss = m[3] ? parseInt(m[3], 10) : 0;
+            if (hh === 24 && mm === 0 && ss === 0) hh = 0;
+            return hh * 3600 + mm * 60 + ss;
+        }
+
+        function parseDurationSecs(durRaw, defaultDur) {
+            if (durRaw === null || durRaw === undefined || String(durRaw).trim() === "") return defaultDur;
+            let s = String(durRaw).trim().toLowerCase();
+            if (/^\d+\s*(d|dia|dias|día|días)$/.test(s)) return parseInt(s, 10) * 86400;
+            if (/^\d+(\.\d+)?\s*h$/.test(s)) return Math.round(parseFloat(s) * 3600);
+            if (/^\d+(\.\d+)?\s*m$/.test(s)) return Math.round(parseFloat(s) * 60);
+            let hms = s.match(/^(\d{1,2}):(\d{2}):(\d{2})$/);
+            if (hms) return parseInt(hms[1], 10) * 3600 + parseInt(hms[2], 10) * 60 + parseInt(hms[3], 10);
+            let n = parseInt(s, 10);
+            return (!isNaN(n) && n > 0) ? n : defaultDur;
+        }
+
+        function addToSchedule(item, parsedTarget) {
+            let startSecs = parseHourToSecs(item.hourRaw);
+            let hasSpecificDayOrDate = (parsedTarget.hasExactDate || parsedTarget.hasExactWeekday);
+
+            // Si tiene fecha o día pero no hora, arranca a las 00:00 y cubre el día entero (24h)
+            let isFullDayByOmission = (hasSpecificDayOrDate && startSecs === -1);
+            if (isFullDayByOmission) startSecs = 0;
+
+            if (startSecs === -1) return false;
+
+            let effectiveDur = item.hasExplicitDur ? item.dur : (isFullDayByOmission ? 86400 : item.dur);
+
+            // Si tiene FECHA EXACTA (ej. 28/12/2026), va SOLO al calendario de fechas únicas y NO se repite
+            if (parsedTarget.hasExactDate) {
+                parsedTarget.exactDates.forEach(dateKey => {
+                    if (!library.dateSchedule[dateKey]) library.dateSchedule[dateKey] = [];
+                    library.dateSchedule[dateKey].push({
+                        ...item,
+                        dur: effectiveDur,
+                        startSecs: startSecs,
+                        isExactDate: true,
+                        exactDay: true,
+                        originDateKey: dateKey
+                    });
+                });
+                return true;
+            }
+
+            // Si no tiene fecha exacta, va a la parrilla semanal habitual (0-6)
+            let days = parsedTarget.hasExactWeekday ? parsedTarget.weekdays : [0, 1, 2, 3, 4, 5, 6];
+            days.forEach(d => {
+                if (library.schedule[d]) {
+                    library.schedule[d].push({
+                        ...item,
+                        dur: effectiveDur,
+                        startSecs: startSecs,
+                        isExactDate: false,
+                        exactDay: parsedTarget.hasExactWeekday,
+                        originDay: d
+                    });
+                }
+            });
+            return true;
+        }
+
+        function rotateByDay(rawStr, dayOfYear) {
+            let clean = parseLink(rawStr);
+            if (!clean.includes('|')) return clean;
+            let list = clean.split('|').map(u => u.trim()).filter(u => u.length > 0);
+            return list.length > 0 ? list[dayOfYear % list.length] : clean;
         }
 
         function processData(data) {
-            library = { news: null, news30: null, chimes: null, weather: null, hours: {}, breaking: null, ads: [], jingles: [], spaces: [], promos: [], filler: [], schedule: {0:[],1:[],2:[],3:[],4:[],5:[],6:[]} };
-            
-            // Cálculo del día del año (1-366) para rotación de plecas en enlaces audio
+            library = createEmptyLibrary();
+
             let now = getSpainTime();
             let startYear = new Date(now.getFullYear(), 0, 0);
-            let diff = now - startYear;
-            let oneDay = 1000 * 60 * 60 * 24;
-            let dayOfYear = Math.floor(diff / oneDay);
+            let dayOfYear = Math.floor((now - startYear) / (1000 * 60 * 60 * 24));
 
             data.forEach(row => {
                 if (!row.type || String(row.type).trim() === "") return;
-                
-                let rawSrc = parseLink(row.src);
-                let finalSrc = rawSrc;
 
-                // ROTACIÓN AUTOMÁTICA DE ENLACES SEPARADOS POR PLECA "|"
-                if (rawSrc.includes('|')) {
-                    let audioList = rawSrc.split('|').map(u => u.trim()).filter(u => u.length > 0);
-                    if (audioList.length > 0) {
-                        let chosenIndex = dayOfYear % audioList.length;
-                        finalSrc = audioList[chosenIndex];
+                let t = String(row.type).toLowerCase().replace(/\s+/g, '');
+                if (t === 'livedos') t = 'live2';
+                if (t === 'conexionespecial' || t === 'especial') t = 'special';
+
+                let hasExplicitDur = (row.duration !== null && row.duration !== undefined && String(row.duration).trim() !== "");
+                let parsedTarget = parseScheduleTarget(row.day, row.date || row.fecha, now);
+                let parsedHourCheck = parseHourToSecs(row.hour);
+                let hasScheduleAnchor = (parsedTarget.hasExactDate || parsedTarget.hasExactWeekday || parsedHourCheck !== -1);
+
+                // TYPE: imageradio (admite imagen general, por día semanal o para una fecha única como 28/12/2026)
+                if (t === 'imageradio') {
+                    let chosenImg = rotateByDay(row.image || row.src, dayOfYear);
+                    if (chosenImg) {
+                        let dur = parseDurationSecs(row.duration, 86400);
+                        if (!hasScheduleAnchor) {
+                            library.defaultImageRadio = chosenImg;
+                        } else {
+                            library.imageRadios.push({
+                                img: chosenImg,
+                                exactDates: parsedTarget.exactDates,
+                                hasExactDate: parsedTarget.hasExactDate,
+                                weekdays: parsedTarget.weekdays,
+                                hasExactWeekday: parsedTarget.hasExactWeekday,
+                                startSecs: parsedHourCheck === -1 ? 0 : parsedHourCheck,
+                                dur: dur
+                            });
+                        }
                     }
+                    return;
                 }
 
-                let item = { 
-                    src: finalSrc, 
-                    title: row.title || "Emisión", 
-                    artist: row.artist || "Radio Maitino", 
-                    img: row.image || "", 
-                    dur: parseInt(row.duration) || 300, 
-                    type: row.type.toLowerCase().replace(/\s+/g, ''), 
-                    dayRaw: row.day, 
-                    hourRaw: row.hour 
-                };
-                let t = item.type;
+                let finalSrc = rotateByDay(row.src, dayOfYear);
+                let finalImg = rotateByDay(row.image, dayOfYear);
 
-                if (t === 'news') library.news = item; 
-                else if (t === 'news30') library.news30 = item; 
+                let fallbackDur = ((parsedTarget.hasExactDate || parsedTarget.hasExactWeekday) && parsedHourCheck === -1) ? 86400 : 300;
+
+                let item = {
+                    src: finalSrc,
+                    title: row.title || "Emisión",
+                    artist: row.artist || "Radio Maitino",
+                    img: finalImg,
+                    dur: parseDurationSecs(row.duration, fallbackDur),
+                    hasExplicitDur: hasExplicitDur,
+                    type: t,
+                    dayRaw: row.day,
+                    hourRaw: row.hour
+                };
+
+                if (t === 'news') library.news = item;
+                else if (t === 'news30') library.news30 = item;
                 else if (t === 'weather') library.weather = item;
                 else if (t === 'chimes') library.chimes = item;
-                else if (t === 'space' && !item.hourRaw) library.spaces.push(item);
-                else if (t === 'hour') { let m = String(item.hourRaw||"").trim().match(/^(\d{1,2}):(\d{2})/); if(m) library.hours[parseInt(m[1], 10)] = item; else library.hours['default'] = item; } 
-                else if (['breaking', 'breakinglive', 'estudiolive', 'emergency'].includes(t)) {
-                    if (item.dayRaw || item.hourRaw) { item.type = t === 'emergency' ? 'emergency' : 'estudio_live_scheduled'; addToSchedule(item); } 
-                    else { item.type = t === 'emergency' ? 'emergency' : (t.includes('estudio') ? 'estudio_live_breaking' : (t === 'breakinglive' ? 'breakinglive' : 'breaking')); library.breaking = item; }
+                else if (t === 'space' && !hasScheduleAnchor) library.spaces.push(item);
+                else if (t === 'hour') {
+                    if (parsedHourCheck !== -1) library.hours[Math.floor(parsedHourCheck / 3600)] = item;
+                    else library.hours['default'] = item;
                 }
-                else if (t === 'jingle') library.jingles.push(item); else if (t === 'ad') library.ads.push(item);
+                else if (['breaking', 'breakinglive', 'estudiolive', 'emergency'].includes(t)) {
+                    if (hasScheduleAnchor) {
+                        item.type = t === 'emergency' ? 'emergency' : 'estudio_live_scheduled';
+                        addToSchedule(item, parsedTarget);
+                    } else {
+                        item.type = t === 'emergency' ? 'emergency' : (t.includes('estudio') ? 'estudio_live_breaking' : (t === 'breakinglive' ? 'breakinglive' : 'breaking'));
+                        library.breaking = item;
+                    }
+                }
+                else if (t === 'jingle') library.jingles.push(item);
+                else if (t === 'ad') library.ads.push(item);
                 else if (t === 'promo') library.promos.push(item);
-                else if (['schedule', 'live', 'podcast', 'interview', 'off', 'sports'].includes(t)) {
-                    if (item.dayRaw || item.hourRaw) addToSchedule(item); else library.filler.push(item);
-                } else { library.filler.push(item); }
+                else if (t === 'live2') {
+                    if (hasScheduleAnchor) addToSchedule(item, parsedTarget);
+                    else library.live2Continuous = item;
+                }
+                else if (['live', 'sports', 'special'].includes(t)) {
+                    if (hasScheduleAnchor) addToSchedule(item, parsedTarget);
+                    else library.liveContinuous = item;
+                }
+                else if (['schedule', 'podcast', 'interview', 'off', 'space'].includes(t)) {
+                    if (hasScheduleAnchor) addToSchedule(item, parsedTarget);
+                    else if (t !== 'off') library.filler.push(item);
+                }
+                else {
+                    library.filler.push(item);
+                }
             });
         }
 
-        function parseLink(url) { if (!url) return ""; return url.trim(); }
+        function getActiveRadioImage(spainTime) {
+            let d = spainTime.getDay();
+            let todayKey = getDateKey(spainTime);
+            let sec = spainTime.getHours() * 3600 + spainTime.getMinutes() * 60 + spainTime.getSeconds();
+
+            // Primero busca imageradio con fecha exacta de hoy, luego por día de la semana
+            for (let pass = 0; pass < 2; pass++) {
+                for (let i = library.imageRadios.length - 1; i >= 0; i--) {
+                    let ir = library.imageRadios[i];
+                    if (pass === 0 && !ir.hasExactDate) continue;
+                    if (pass === 1 && ir.hasExactDate) continue;
+
+                    let dayOk = ir.hasExactDate ? ir.exactDates.includes(todayKey) : (!ir.hasExactWeekday || ir.weekdays.includes(d));
+                    let timeOk = (sec >= ir.startSecs && sec < ir.startSecs + ir.dur);
+                    if (dayOk && timeOk) return ir.img;
+                }
+            }
+            return library.defaultImageRadio || CONFIG.defaultLogo;
+        }
+
+        function setArtwork(url, fallbackNow) {
+            let baseDefault = getActiveRadioImage(fallbackNow || getSpainTime());
+            let target = (url && String(url).trim() !== "") ? String(url).trim() : baseDefault;
+            if (currentArtworkUrl === target) return;
+            currentArtworkUrl = target;
+
+            el.img.classList.add('fading');
+            setTimeout(() => {
+                el.img.onload = () => el.img.classList.remove('fading');
+                el.img.onerror = () => {
+                    if (el.img.src !== CONFIG.defaultLogo) el.img.src = CONFIG.defaultLogo;
+                    el.img.classList.remove('fading');
+                };
+                el.img.src = target;
+            }, 160);
+        }
+
+        function parseLink(url) { return url ? String(url).trim() : ""; }
 
         function initAudio() {
-            if (!audioCtx) { audioCtx = new(window.AudioContext || window.webkitAudioContext)(); requestAnimationFrame(drawVisualizer); }
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                requestAnimationFrame(drawVisualizer);
+            }
             if (audioCtx.state === 'suspended') audioCtx.resume();
         }
 
         function drawVisualizer() {
-            if (!systemOn) return; requestAnimationFrame(drawVisualizer);
+            if (!systemOn) return;
+            requestAnimationFrame(drawVisualizer);
             if (document.hidden || userVolume <= 0.01) return;
 
             let ctx = el.canvas.getContext('2d');
             ctx.clearRect(0, 0, el.canvas.width, el.canvas.height);
 
-            let isAudioPlaying = (currentMode === 'ESTUDIO_LIVE' && !elLiveAudio.paused) || (activeDeck && !activeDeck.paused && activeDeck.readyState >= 3);
+            let isAudioPlaying = (currentMode === 'ESTUDIO_LIVE' && !elLiveAudio.paused) ||
+                                 (currentMode !== 'OFF' && activeDeck && !activeDeck.paused && activeDeck.readyState >= 2);
             let time = (Date.now() - visStartTime) / 150;
 
-            for(let i = 0; i < 32; i++) { 
-                let bh = 2; 
+            for (let i = 0; i < 32; i++) {
+                let bh = 2;
                 if (isAudioPlaying) {
                     let wave = Math.sin(time + i * 0.2) * Math.cos(time * 0.8 + i * 0.5);
-                    bh = Math.max(2, (wave * 0.5 + 0.5) * (Math.random() * 0.5 + 0.5) * 50 * userVolume * faderLevel);
+                    bh = Math.max(2, (wave * 0.5 + 0.5) * (Math.random() * 0.5 + 0.5) * 50 * userVolume * Math.max(0.25, faderLevel));
                 }
-                ctx.fillStyle = 'rgba(208, 2, 27, 0.85)'; 
-                ctx.fillRect(i * (140/32), 60 - bh, (140/32)*0.8, bh); 
+                ctx.fillStyle = 'rgba(208, 2, 27, 0.85)';
+                ctx.fillRect(i * (140 / 32), 60 - bh, (140 / 32) * 0.8, bh);
             }
         }
 
@@ -308,317 +540,201 @@
             if (audioCtx.state === 'suspended') audioCtx.resume();
             let t = audioCtx.currentTime;
             let osc = audioCtx.createOscillator(), pGain = audioCtx.createGain();
-            osc.type = 'sine'; osc.frequency.value = 1000; osc.connect(pGain); pGain.connect(audioCtx.destination);
+            osc.type = 'sine';
+            osc.frequency.value = 1000;
+            osc.connect(pGain);
+            pGain.connect(audioCtx.destination);
             pGain.gain.setValueAtTime(0, t);
-            pGain.gain.setValueAtTime(userVolume, t + 0.001);
-            pGain.gain.setValueAtTime(userVolume, t + dur - 0.001);
+            pGain.gain.setValueAtTime(userVolume * 0.85, t + 0.002);
+            pGain.gain.setValueAtTime(userVolume * 0.85, t + dur - 0.002);
             pGain.gain.setValueAtTime(0, t + dur);
-            osc.start(t); osc.stop(t + dur + 0.01);
+            osc.start(t);
+            osc.stop(t + dur + 0.01);
         }
 
         function playWeatherChime() {
             if (!audioCtx || audioCtx.state === 'suspended') return;
             let t = audioCtx.currentTime;
-            [523.25, 659.25, 783.99].forEach((freq, i) => { 
+            [523.25, 659.25, 783.99].forEach((freq, i) => {
                 let osc = audioCtx.createOscillator(), g = audioCtx.createGain();
-                osc.type = 'sine'; osc.frequency.value = freq; osc.connect(g); g.connect(audioCtx.destination);
-                g.gain.setValueAtTime(0, t + i*0.12); g.gain.linearRampToValueAtTime(userVolume * 0.35, t + i*0.12 + 0.05);
-                g.gain.exponentialRampToValueAtTime(0.001, t + i*0.12 + 0.6); osc.start(t + i*0.12); osc.stop(t + i*0.12 + 0.7);
+                osc.type = 'sine';
+                osc.frequency.value = freq;
+                osc.connect(g);
+                g.connect(audioCtx.destination);
+                g.gain.setValueAtTime(0, t + i * 0.12);
+                g.gain.linearRampToValueAtTime(userVolume * 0.35, t + i * 0.12 + 0.05);
+                g.gain.exponentialRampToValueAtTime(0.001, t + i * 0.12 + 0.6);
+                osc.start(t + i * 0.12);
+                osc.stop(t + i * 0.12 + 0.7);
             });
         }
 
-        // PIPS DINÁMICOS BBC STANDARD (No suenan durante DIRECTOS / LIVE)
-        function gestionarPips(m, s) {
-            if (['LIVE', 'ESTUDIO_LIVE', 'SPORTS', 'BREAKINGLIVE'].includes(currentMode)) return;
+        function getHourlyBlocks(d, h) {
+            let key = `${d}_${h}`;
+            if (blockCache.key === key) return blockCache;
 
-            if (m === 59 && s >= 55 && s <= 59) {
-                if (lastPipFired !== s) { lastPipFired = s; playPip(s === 59 ? 0.6 : 0.1); }
-            } else if (m === 29 && s >= 57 && s <= 59) {
-                if (lastPipFired !== s) { lastPipFired = s; playPip(0.1); }
-            } else if (m === 30 && s === 0) {
-                if (lastPipFired !== s) { lastPipFired = s; playPip(0.6); }
-            } else if (m === 0 && s === 0) {
-                if (lastPipFired !== s) { lastPipFired = s; playPip(0.6); } 
+            let curH = (h === 0 && library.chimes) ? library.chimes : (library.hours[h] || library.hours['default']);
+            let tohSeq = [];
+            if (curH) tohSeq.push({ ...curH, computedMode: (h === 0 && library.chimes) ? 'CHIMES' : 'HOUR' });
+            if (library.news) tohSeq.push({ ...library.news, computedMode: 'NEWS' });
+            if (library.weather) tohSeq.push({ ...library.weather, computedMode: 'WEATHER' });
+
+            let rawTrans = [];
+            library.spaces.forEach(x => rawTrans.push(x));
+            library.promos.forEach(x => rawTrans.push(x));
+            library.ads.forEach(x => rawTrans.push(x));
+
+            let seed = h + (d * 24) + 1;
+            function sRand() { let x = Math.sin(seed++) * 10000; return x - Math.floor(x); }
+            rawTrans.sort(() => sRand() - 0.5);
+            rawTrans.forEach(item => tohSeq.push({ ...item, computedMode: item.type.toUpperCase() }));
+
+            let blockDur00 = tohSeq.reduce((acc, itm) => acc + getStepDur(itm.dur), 0);
+
+            let toh30Seq = [];
+            if (library.news30) toh30Seq.push({ ...library.news30, computedMode: 'NEWS30' });
+            if (library.weather) toh30Seq.push({ ...library.weather, computedMode: 'WEATHER' });
+            let blockDur30 = toh30Seq.reduce((acc, itm) => acc + getStepDur(itm.dur), 0);
+
+            blockCache = { key, tohSeq, blockDur00, toh30Seq, blockDur30 };
+            return blockCache;
+        }
+
+        // Busca tanto eventos únicos por FECHA EXACTA (hoy o ayer cruzando medianoche) como programas semanales
+        function getScheduledShowAt(targetTime) {
+            let d = targetTime.getDay();
+            let secInDay = targetTime.getHours() * 3600 + targetTime.getMinutes() * 60 + targetTime.getSeconds() + (targetTime.getMilliseconds() / 1000);
+
+            let todayKey = getDateKey(targetTime);
+            let yestDate = new Date(targetTime.getFullYear(), targetTime.getMonth(), targetTime.getDate() - 1);
+            let yestKey = getDateKey(yestDate);
+            let yestWday = yestDate.getDay();
+            let secFromYest = secInDay + 86400;
+
+            let candidates = [];
+
+            // 1. Eventos de fecha exacta de hoy (ej. 28/12/2026 a las 23:00)
+            (library.dateSchedule[todayKey] || []).forEach(sh => {
+                if (secInDay >= sh.startSecs && secInDay < sh.startSecs + sh.dur) {
+                    candidates.push({ ...sh, effectiveStart: sh.startSecs, slotOriginKey: todayKey });
+                }
+            });
+
+            // 2. Eventos de fecha exacta iniciados ayer que cruzan las 00:00
+            (library.dateSchedule[yestKey] || []).forEach(sh => {
+                if (secFromYest >= sh.startSecs && secFromYest < sh.startSecs + sh.dur) {
+                    candidates.push({ ...sh, effectiveStart: sh.startSecs - 86400, slotOriginKey: yestKey });
+                }
+            });
+
+            // 3. Programación semanal habitual de hoy
+            (library.schedule[d] || []).forEach(sh => {
+                if (secInDay >= sh.startSecs && secInDay < sh.startSecs + sh.dur) {
+                    candidates.push({ ...sh, effectiveStart: sh.startSecs, slotOriginKey: `w_${d}` }); } });  // 4. Programación semanal de ayer que cruza las 00:00 (library.schedule[yestWday] \vert{}\vert{} []).forEach(sh => { if (secFromYest >= sh.startSecs && secFromYest < sh.startSecs + sh.dur) { candidates.push({ ...sh, effectiveStart: sh.startSecs - 86400, slotOriginKey: `w_${yestWday}` });
+                }
+            });
+
+            // Jerarquía: 1º Fecha exacta (28/12/2026) > 2º Día semanal concreto (lunes) > 3º Diario > 4º Inicio más reciente
+            candidates.sort((a, b) => {
+                if (!!b.isExactDate !== !!a.isExactDate) return b.isExactDate ? 1 : -1;
+                if (!!b.exactDay !== !!a.exactDay) return b.exactDay ? 1 : -1;
+                if (b.effectiveStart !== a.effectiveStart) return b.effectiveStart - a.effectiveStart;
+                return a.dur - b.dur;
+            });
+
+            return candidates[0] || null;
+        }
+
+        function shouldFireHourlySignals(atHalfHour) {
+            if (['LIVE', 'ESTUDIO_LIVE', 'SPORTS', 'BREAKINGLIVE', 'SPECIAL', 'OFF'].includes(currentMode)) return false;
+            let probe = new Date(getSpainTime().getTime() + 10000);
+            let boundaryDate = new Date(probe.getFullYear(), probe.getMonth(), probe.getDate(), probe.getHours(), atHalfHour ? 30 : 0, 0, 0);
+            let blocks = getHourlyBlocks(boundaryDate.getDay(), boundaryDate.getHours());
+
+            if (atHalfHour) {
+                if (blocks.blockDur30 <= 0) return false;
+                let sh = getScheduledShowAt(boundaryDate);
+                if (sh && sh.type !== 'live2' && (((sh.startSecs % 3600) + 3600) % 3600 !== 1800)) return false;
+                return true;
             } else {
-                if (s !== 0 && s < 55) lastPipFired = -1; 
+                if (blocks.blockDur00 <= 0) return false;
+                let sh = getScheduledShowAt(boundaryDate);
+                if (sh && ['live', 'sports', 'estudio_live_scheduled', 'estudiolive', 'breakinglive', 'special'].includes(sh.type)) return false;
+                if (sh && sh.type !== 'live2' && (((sh.startSecs % 3600) + 3600) % 3600 !== 0)) return false;
+                return true;
             }
         }
 
-        let broadcastLoopTimer = null;
-        function toggleBroadcast() {
-            if (!systemOn) {
-                initAudio(); visStartTime = Date.now(); 
-                deckA.src = SILENCE_MP3; safePlay(deckA); deckB.src = SILENCE_MP3; safePlay(deckB); elLiveAudio.src = SILENCE_MP3; safePlay(elLiveAudio);
-                systemOn = true; el.btn.classList.add('active'); el.tally.classList.add('live'); updateBtnState(); requestAnimationFrame(visualLoop); 
-                function loop() { if (systemOn) { broadcastLogic(); broadcastLoopTimer = setTimeout(loop, 50); } }
-                loop();
-            } else {
-                systemOn = false; el.btn.classList.remove('active'); el.tally.classList.remove('live'); updateBtnState();
-                clearTimeout(broadcastLoopTimer); 
-                activeDeck.pause(); activeDeck.removeAttribute('src'); activeDeck.load();
-                if (fadingDeck) { fadingDeck.pause(); fadingDeck.removeAttribute('src'); fadingDeck.load(); fadingDeck = null; }
-                currentSourceUrl = ""; elLiveAudio.muted = true;
-                if(dataConn) { dataConn.close(); dataConn = null; }
-                updateDisplay({ title: "Emisión Detenida", artist: "Off Air", img: "" }, '<i class="fas fa-power-off"></i> OFF', "status-badge off");
-                el.canvas.getContext('2d').clearRect(0, 0, el.canvas.width, el.canvas.height);
+        function gestionarPips(m, s) {
+            if (m === 59 && s >= 55 && s <= 59) {
+                if (!shouldFireHourlySignals(false)) return;
+                if (lastPipFired !== s) { lastPipFired = s; playPip(0.1); }
+            } else if (m === 0 && s === 0) {
+                if (!shouldFireHourlySignals(false) && !['HOUR', 'CHIMES', 'NEWS'].includes(currentMode)) return;
+                if (lastPipFired !== 100) { lastPipFired = 100; playPip(0.55); }
+            } else if (m === 29 && s >= 57 && s <= 59) {
+                if (!shouldFireHourlySignals(true)) return;
+                if (lastPipFired !== s) { lastPipFired = s; playPip(0.1); }
+            } else if (m === 30 && s === 0) {
+                if (!shouldFireHourlySignals(true) && currentMode !== 'NEWS30') return;
+                if (lastPipFired !== 130) { lastPipFired = 130; playPip(0.55); }
+            } else if (s > 1 && s < 54) {
+                lastPipFired = -1;
             }
         }
 
         function getGlobalFiller(secInDay) {
             let seq = [];
             library.filler.forEach((f, idx) => {
-                seq.push(f);
-                if (library.jingles.length > 0 && idx % 2 === 0) seq.push(library.jingles[idx % library.jingles.length]);
-                if (library.spaces.length > 0 && idx % 4 === 0) seq.push(library.spaces[idx % library.spaces.length]);
+                seq.push({ ...f, computedMode: 'FILLER' });
+                if (library.jingles.length > 0 && idx % 2 === 0) {
+                    seq.push({ ...library.jingles[idx % library.jingles.length], computedMode: 'JINGLE' });
+                }
+                if (library.spaces.length > 0 && idx % 4 === 0) {
+                    seq.push({ ...library.spaces[idx % library.spaces.length], computedMode: 'SPACE' });
+                }
             });
-            if(seq.length === 0) return { item: { src: SILENCE_MP3, type: 'filler', dur: 300, title: 'Radio Maitino', artist: 'Emisión' }, seek: 0 };
-            
-            let total = seq.reduce((a, b) => a + Math.max(1, b.dur), 0);
-            let c = secInDay % (total || 1);
-            for (let itm of seq) {
-                let idur = Math.max(1, itm.dur);
-                if (c < idur) return { item: itm, seek: c };
-                c -= idur;
-            }
-            return { item: seq[0], seek: 0 };
-        }
 
-        function broadcastLogic() {
-            if (!systemOn) return;
-            const now = getSpainTime(), d = now.getDay(), h = now.getHours(), m = now.getMinutes(), s = now.getSeconds(), ms = now.getMilliseconds();
-            const secInDay = h * 3600 + m * 60 + s, secInHour = m * 60 + s;
-            
-            gestionarFaders(m, s, ms); gestionarPips(m, s);
-
-            if (s === lastScheduleSec) return;
-            lastScheduleSec = s;
-
-            // Bloque 1: En Punto (Noticias, Clima, Ads)
-            let curH = (h === 0) ? library.chimes : (library.hours[h] || library.hours['default']);
-            let tohSeq = [];
-            if (curH) tohSeq.push({...curH, computedMode: 'HOUR'});
-            if (library.news) tohSeq.push({...library.news, computedMode: 'NEWS'});
-            if (library.weather) tohSeq.push({...library.weather, computedMode: 'WEATHER'});
-            
-            let rawTrans = [];
-            library.spaces.forEach(x => rawTrans.push(x)); library.promos.forEach(x => rawTrans.push(x)); library.ads.forEach(x => rawTrans.push(x));
-            let seed = h + (d * 24);
-            function sRand() { let x = Math.sin(seed++) * 10000; return x - Math.floor(x); }
-            rawTrans.sort(() => sRand() - 0.5);
-            for (let i = 0; i < rawTrans.length; i++) tohSeq.push({...rawTrans[i], computedMode: rawTrans[i].type.toUpperCase()});
-            let blockDur00 = tohSeq.reduce((a, b) => a + Math.max(1, b.dur), 0);
-
-            // Bloque 2: Y Media (News 30, Clima - Ligeras)
-            let toh30Seq = [];
-            if (library.news30) toh30Seq.push({...library.news30, computedMode: 'NEWS30'});
-            if (library.weather) toh30Seq.push({...library.weather, computedMode: 'WEATHER'});
-            let blockDur30 = toh30Seq.reduce((a, b) => a + Math.max(1, b.dur), 0);
-
-            // Programa de Parrilla Actual (Respetando prioridad DÍA EXACTO)
-            let showsToday = library.schedule[d] || [];
-            let activeShows = showsToday.filter(sh => secInDay >= sh.startSecs && secInDay < sh.startSecs + sh.dur);
-            activeShows.sort((a, b) => (b.exactDay === a.exactDay ? (a.startSecs - b.startSecs) : (b.exactDay ? 1 : -1))); 
-            let scheduledShow = activeShows[0];
-
-            let nextItem = null, seekPos = 0, mode = 'FILLER';
-
-            let isLiveShow = scheduledShow && ['estudio_live_scheduled', 'live', 'sports', 'estudiolive', 'breakinglive'].includes(scheduledShow.type);
-
-            // JERARQUÍA LÓGICA DE EMISIÓN
-            if (library.breaking) {
-                // 1. Alertas / Breaking
-                if (library.breaking.type === 'estudio_live_breaking' && externalLiveActive) { nextItem = library.breaking; mode = 'ESTUDIO_LIVE'; } 
-                else if (library.breaking.type === 'breakinglive') { nextItem = library.breaking; mode = 'BREAKINGLIVE'; seekPos = 0; } 
-                else { nextItem = library.breaking; seekPos = (Math.floor(Date.now() / 1000)) % Math.max(1, library.breaking.dur); mode = 'BREAKING'; }
-            }
-            else if (isLiveShow) {
-                // 2. DIRECTOS (LIVE): Entran en el segundo 00 exacto. SIN NOTICIAS ni esperas.
-                nextItem = scheduledShow; seekPos = secInDay - scheduledShow.startSecs;
-                mode = scheduledShow.type === 'sports' ? 'SPORTS' : (scheduledShow.type.includes('estudio') ? 'ESTUDIO_LIVE' : 'LIVE');
-            }
-            else if (secInHour < blockDur00 && (!scheduledShow || scheduledShow.startSecs % 3600 === 0)) {
-                // 3. Noticias en Punto (Solo para programas grabados normales)
-                let c = secInHour;
-                for (let itm of tohSeq) { let idur = Math.max(1, itm.dur); if (c < idur) { nextItem = itm; seekPos = c; mode = itm.computedMode; break; } c -= idur; }
-            }
-            else if (secInHour >= 1800 && secInHour < 1800 + blockDur30 && (!scheduledShow || scheduledShow.startSecs % 3600 === 1800)) {
-                // 4. Noticias Y Media 30 News (Saltan si un schedule está en curso cruzando la media hora)
-                let c = secInHour - 1800;
-                for (let itm of toh30Seq) { let idur = Math.max(1, itm.dur); if (c < idur) { nextItem = itm; seekPos = c; mode = itm.computedMode; break; } c -= idur; }
-            }
-            else if (scheduledShow) {
-                // 5. PROGRAMA GRABADO (SCHEDULE): Comienza desde el segundo 00 justo tras finalizar el bloque de noticias
-                let delay = 0;
-                if (scheduledShow.startSecs % 3600 === 0) delay = blockDur00;
-                else if (scheduledShow.startSecs % 3600 === 1800) delay = blockDur30;
-                
-                nextItem = scheduledShow; 
-                seekPos = Math.max(0, (secInDay - scheduledShow.startSecs) - delay); 
-                mode = 'SHOW';
-            }
-            else {
-                // 6. Filler Global (Conectado para todos igual)
-                let fillData = getGlobalFiller(secInDay);
-                nextItem = fillData.item; seekPos = fillData.seek; mode = nextItem.computedMode || 'FILLER';
+            if (seq.length === 0) {
+                return {
+                    item: { src: SILENCE_MP3, type: 'filler', computedMode: 'FILLER', dur: 300, title: 'Radio Maitino', artist: 'Emisión Continua', img: '' },
+                    seek: 0,
+                    slotTag: 'fill_empty'
+                };
             }
 
-            // SEGURIDAD: Evitar repetición en bucle de audios más cortos de lo que dicen ser
-            if (nextItem && activeDeck.src === nextItem.src && activeDeck.readyState >= 3) {
-                if (activeDeck.ended || seekPos >= activeDeck.duration - 0.5) {
-                    let fillData = getGlobalFiller(secInDay);
-                    nextItem = fillData.item; seekPos = fillData.seek; mode = nextItem.computedMode || 'FILLER';
+            let total = seq.reduce((a, b) => a + getStepDur(b.dur), 0) || 1;
+            let cycle = Math.floor(secInDay / total);
+            let c = secInDay % total;
+
+            for (let i = 0; i < seq.length; i++) {
+                let itm = seq[i];
+                let step = getStepDur(itm.dur);
+                if (c < step) {
+                    return { item: itm, seek: c, slotTag: `fill_${cycle}_${i}` };
+                }
+                c -= step;
+            }
+            return { item: seq[0], seek: 0, slotTag: `fill_${cycle}_0` }; }  function resolvePlanAt(targetTime) { if (!isDataLoaded) { return { item: { src: SILENCE_MP3, title: "Conectando...", artist: "Sintonizando emisión...", img: "", type: "loading", dur: 300 }, seek: 0, mode: 'LOADING', slotTag: 'loading' }; }  let d = targetTime.getDay(), h = targetTime.getHours(), m = targetTime.getMinutes(), s = targetTime.getSeconds(), ms = targetTime.getMilliseconds(); let todayKey = getDateKey(targetTime); let secFloat = h * 3600 + m * 60 + s + (ms / 1000); let secInHour = m * 60 + s + (ms / 1000);  let blocks = getHourlyBlocks(d, h); let scheduledShow = getScheduledShowAt(targetTime);  let isImmediateLive = scheduledShow && ['estudio_live_scheduled', 'estudiolive', 'live', 'sports', 'breakinglive', 'special'].includes(scheduledShow.type);  // 1. Breaking / Estudio Live global sin fecha ni hora if (library.breaking) { if (library.breaking.type === 'estudio_live_breaking') { if (externalLiveActive) { return { item: library.breaking, seek: 0, mode: 'ESTUDIO_LIVE', slotTag: 'estudio_live_global' }; } else if (library.breaking.src) { return { item: library.breaking, seek: 0, mode: 'BREAKINGLIVE', slotTag: 'estudio_backup_stream' }; } } else if (library.breaking.type === 'breakinglive') { return { item: library.breaking, seek: 0, mode: 'BREAKINGLIVE', slotTag: 'brk_live' }; } else { let bStep = getStepDur(library.breaking.dur); let nowSec = Date.now() / 1000; let loopIdx = Math.floor(nowSec / bStep); return { item: library.breaking, seek: nowSec \% bStep, mode: library.breaking.type === 'emergency' ? 'EMERGENCY' : 'BREAKING', slotTag: `brk_rec_${loopIdx}`
+                    };
                 }
             }
 
-            if (!isDataLoaded) { nextItem = { src: SILENCE_MP3, title: "Conectando...", artist: "Sintonizando emisión...", img: CONFIG.defaultLogo, type: "loading", dur: 300 }; mode = 'LOADING'; }
-            else if (!nextItem) { nextItem = { src: SILENCE_MP3, title: "Emisión Continuada", artist: "Silencio", img: CONFIG.defaultLogo, type: "off", dur: 300 }; mode = 'OFF'; }
-
-            currentMode = mode; if (nextItem) ejecutarAudio(nextItem, seekPos, mode);
-        }
-
-        function gestionarFaders(m, s, ms) {
-            let e = s + (ms / 1000);
-            if (m === 59) { if (e >= 54 && e < 59) faderLevel = 1.0 - ((e - 54) / 5); else if (e >= 59) { faderLevel = 0.0; if (!activeDeck.paused && !['LIVE','ESTUDIO_LIVE','NEWS','SPORTS','BREAKINGLIVE'].includes(currentMode)) activeDeck.pause(); } else faderLevel = 1.0; } 
-            else if (m === 0) faderLevel = 1.0; else if (m === 29 && e >= 55) faderLevel = 1.0 - (0.4 * ((e - 55) / 5)); else if (m === 30 && e < 3) faderLevel = 0.6 + (0.4 * (e / 3)); else faderLevel = 1.0;
-
-            let bv = userVolume * faderLevel;
-            if (currentMode === 'ESTUDIO_LIVE') {
-                elLiveAudio.muted = false; elLiveAudio.volume = userVolume;
-                deckA.volume = 0; deckB.volume = 0;
-                if(!activeDeck.paused) activeDeck.pause();
-                if(elLiveAudio.paused && externalLiveActive) safePlay(elLiveAudio);
-            } else {
-                elLiveAudio.muted = true;  
-                let ns = Date.now() / 1000, ad = (activeDeck === deckA) ? deckA : deckB, fd = (fadingDeck === deckA) ? deckA : deckB;
-                
-                if (fadingDeck) {
-                    let fr = fadeOutEndTime - ns;
-                    if (fr <= 0 || faderLevel === 0.0) { fadingDeck.pause(); fadingDeck.removeAttribute('src'); fadingDeck = null; fd.volume = 0; ad.volume = Math.max(0, Math.min(1, bv)); } 
-                    else { let r = fr / CONFIG.crossfadeDur; fd.volume = Math.max(0, Math.min(1, bv * r)); ad.volume = Math.max(0, Math.min(1, bv * (1 - r))); }
-                } else { ad.volume = Math.max(0, Math.min(1, bv)); }
-            }
-        }
-
-        function updateDisplay(item, badgeHtml, badgeClass) {
-            let html = '<i class="fas fa-music"></i> RADIO MAITINO';
-            if (badgeHtml === 'ESTUDIO_LIVE') html = '<i class="fas fa-microphone"></i> ESTUDIO EN DIRECTO';
-            else if (badgeHtml === 'SPORTS') html = '<i class="fas fa-trophy"></i> DEPORTES';
-            else if (badgeHtml === 'BREAKING') html = '<i class="fas fa-bolt"></i> ÚLTIMA HORA';
-            else if (badgeHtml === 'BREAKINGLIVE') html = '<i class="fas fa-satellite-dish"></i> ÚLTIMA HORA DIRECTO';
-            else if (badgeHtml === 'CHIMES') html = '<i class="fas fa-bell"></i> MEDIANOCHE';
-            else if (badgeHtml === 'HOUR') html = '<i class="fas fa-clock"></i> SEÑAL HORARIA';
-            else if (badgeHtml === 'NEWS') html = '<i class="fas fa-globe-europe"></i> BOLETÍN HORARIO';
-            else if (badgeHtml === 'NEWS30') html = '<i class="fas fa-bolt"></i> TITULARES 30';
-            else if (badgeHtml === 'WEATHER') html = '<i class="fas fa-cloud-sun"></i> EL TIEMPO';
-            else if (badgeHtml === 'LIVE') html = '<i class="fas fa-satellite-dish"></i> CONEXIÓN EXTERNA';
-            else if (badgeHtml === 'AD') html = '<i class="fas fa-bullhorn"></i> PUBLICIDAD';
-            else if (badgeHtml === 'JINGLE') html = '<i class="fas fa-wave-square"></i> RADIO MAITINO';
-            else if (badgeHtml === 'SPACE') html = '<i class="fas fa-comments"></i> ESPACIO DE SERVICIO';
-            else if (badgeHtml === 'PROMO') html = '<i class="fas fa-star"></i> PROMOCIÓN';
-            else if (badgeHtml === 'PODCAST') html = '<i class="fas fa-history"></i> DIFERIDO';
-            else if (badgeHtml === 'INTERVIEW') html = '<i class="fas fa-microphone-lines"></i> ENTREVISTA';
-            else if (badgeHtml === 'EMERGENCY') html = '<i class="fas fa-triangle-exclamation"></i> ALERTA TÉCNICA';
-            else if (badgeHtml === 'SHOW') html = '<i class="fas fa-broadcast-tower"></i> EN DIRECTO';
-            else if (badgeHtml === 'LOADING') html = '<i class="fas fa-spinner fa-spin"></i> CONECTANDO...';
-            else if (badgeHtml === 'OFF') html = 'FUERA DE ANTENA';
-
-            if (badgeHtml === 'SPORTS' || item.type === 'sports') {
-                let parts = item.title.split('|'); let main = parts[0].trim(); let score = parts[1] ? `<br><span class="score-box">${parts[1].trim()}</span>` : '';
-                el.title.innerHTML = main + score;
-            } else { el.title.innerText = item.title; }
-
-            el.sub.innerText = item.artist; el.badge.innerHTML = html; el.badge.className = badgeClass;
-            if (item.img && el.img.src !== item.img) { el.img.src = item.img; }
-        }
-
-        function ejecutarAudio(item, seek, mode) {
-            let safeMode = mode.toUpperCase();
-
-            if (currentSourceUrl !== item.src) {
-                currentSourceUrl = item.src; fadingDeck = activeDeck; activeDeck = (activeDeck === deckA) ? deckB : deckA;
-                
-                activeDeck.src = item.src; 
-                let rt = Date.now() / 1000;
-                let isStream = ['LIVE','ESTUDIO_LIVE','SPORTS','BREAKINGLIVE'].includes(safeMode);
-                
-                if (safeMode === 'WEATHER') playWeatherChime();
-
-                activeDeck.onloadedmetadata = () => { 
-                    let adj = seek + ((Date.now() / 1000) - rt); 
-                    if (!isStream && adj > 2 && (!activeDeck.duration || adj < activeDeck.duration - 1)) {
-                        try { activeDeck.currentTime = adj; } catch(e) {}
+            // 2. Directos agendados (por fecha única como 28/12/2026 o por día semanal)
+            if (isImmediateLive) {
+                let isEstudio = scheduledShow.type.includes('estudio');
+                if (isEstudio) {
+                    if (externalLiveActive) {
+                        return { item: scheduledShow, seek: 0, mode: 'ESTUDIO_LIVE', slotTag: 'estudio_live_global' };
+                    } else if (scheduledShow.src) {
+                        return { item: scheduledShow, seek: 0, mode: 'LIVE', slotTag: `live_${scheduledShow.slotOriginKey}_${scheduledShow.startSecs}` };
                     }
-                };
-
-                activeDeck.onended = () => {
-                    if (currentMode === 'WEATHER') playWeatherChime();
-                };
-                
-                activeDeck.oncanplay = () => { 
-                    isTransitioning = false; 
-                    if (['NEWS', 'HOUR', 'BREAKING', 'BREAKINGLIVE'].includes(safeMode)) {
-                        fadeOutEndTime = Date.now() / 1000;
-                    } else if (safeMode === 'NEWS30') {
-                        fadeOutEndTime = (Date.now() / 1000) + 1.0;
-                    } else {
-                        fadeOutEndTime = (Date.now() / 1000) + CONFIG.crossfadeDur;
-                    }
-                    safePlay(activeDeck); 
-                };
-                activeDeck.load();
-                updateDisplay(item, safeMode, `status-badge ${item.type || safeMode.toLowerCase()}`);
-            } else {
-                let isStream = ['LIVE','ESTUDIO_LIVE','SPORTS','BREAKINGLIVE'].includes(safeMode);
-                if (activeDeck.readyState >= 3 && !isStream) {
-                    if (Math.abs(activeDeck.currentTime - seek) > 15 && seek < activeDeck.duration - 1) {
-                        try { activeDeck.currentTime = seek; } catch(e) {}
-                    }
-                }
-                if (activeDeck.paused && systemOn && !isTransitioning) safePlay(activeDeck);
-            }
-        }
-
-        function updateScheduleUI() {
-            let spainNow = getSpainTime();
-            let d = spainNow.getDay(), curSecs = spainNow.getHours() * 3600 + spainNow.getMinutes() * 60 + spainNow.getSeconds();
-
-            let showsToday = (library.schedule[d] || []).slice().sort((a, b) => a.startSecs - b.startSecs);
-            let showsTomorrow = (library.schedule[(d + 1) % 7] || []).slice().sort((a, b) => a.startSecs - b.startSecs);
-            
-            let upcoming = showsToday.filter(s => (s.startSecs + s.dur) > curSecs);
-            let combined = upcoming.concat(showsTomorrow);
-            let displayShows = combined.slice(0, 3);
-            
-            let html = '';
-            if (displayShows.length === 0) {
-                html = `<div class="schedule-item active"><span>Emisión Continuada</span><span class="time">--:--</span></div>`;
-            } else {
-                displayShows.forEach((s, i) => {
-                    let title = s.title.split('|')[0].trim();
-                    let hh = Math.floor(s.startSecs / 3600), mm = Math.floor((s.startSecs % 3600) / 60);
-                    let timeStr = String(hh).padStart(2, '0') + ':' + String(mm).padStart(2, '0');
-                    let isActive = (i === 0 && curSecs >= s.startSecs);
-                    html += `<div class="schedule-item ${isActive ? 'active' : ''}"><span>${title}</span><span class="time">${timeStr}</span></div>`;
-                });
-            }
-            el.sch.innerHTML = html;
-        }
-
-        function visualLoop() { 
-            if (systemOn) { 
-                let t = getSpainTime(), ssNum = t.getSeconds();
-                if (ssNum !== lastClockSec) {
-                    let hh = String(t.getHours()).padStart(2, '0'), mm = String(t.getMinutes()).padStart(2, '0'), ss = String(ssNum).padStart(2, '0');
-                    el.clock.innerHTML = `${hh}:${mm}:${ss}`;
-                    if (ssNum === 0) updateScheduleUI(); 
-                    lastClockSec = ssNum;
-                }
-                requestAnimationFrame(visualLoop); 
-            } 
-        }
-
-        initSystem();
-    </script>
-</body>
-
-</html>
+                } else {
+                    let liveMode = scheduledShow.type === 'sports' ? 'SPORTS' :
+                                   (scheduledShow.type === 'special' ? 'SPECIAL' :
+                                   (scheduledShow.type === 'breakinglive' ? 'BREAKINGLIVE' : 'LIVE'));
+                    return {
+                        item: scheduledShow,
+                        seek: 0,
+                        mode: liveMode,
+                        slotTag: `live_${scheduledShow.slotOriginKey}_${scheduledShow.start
